@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Бренд и нейминг на 10–30 лет · Витрина решений</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Lora:wght@600;700&family=Nunito:wght@700;800;900&family=Onest:wght@500;700;800&family=Rubik:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --surface: #FFFFFF;
+      --surface-soft: #F5F0E8;
+      --ink: #221533;
+      --muted: #5F5470;
+      --border: #E8E0EE;
+      --violet: #3B2169;
+      --violet-bright: #5B2AD1;
+      --orange: #FF7D22;
+      --yellow: #FFD23F;
+      --green-bg: #E7F7EE;
+      --green-ink: #126B3E;
+      --amber-bg: #FFF4DC;
+      --amber-ink: #9A5500;
+      --red-bg: #FDECEC;
+      --red-ink: #A62626;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(34, 21, 51, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 110px;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 248, 243, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Onest', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--violet);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--violet);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-dot::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--orange);
+      right: -5px;
+      top: -5px;
+      box-shadow: -8px 10px 0 0 var(--yellow);
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--violet);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: 0.18s ease;
+    }
+    .nav-link:hover {
+      border-color: var(--violet);
+      background: #F4EEFF;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 18px;
+    }
+    .hero-card {
+      background: var(--violet);
+      color: #FFFFFF;
+      border-radius: 28px;
+      padding: 28px 26px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(59, 33, 105, 0.22);
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: var(--orange);
+      opacity: 0.18;
+      top: -90px;
+      right: -60px;
+      pointer-events: none;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: var(--yellow);
+      opacity: 0.18;
+      bottom: -55px;
+      right: 120px;
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFF6DF;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: 'Onest', sans-serif;
+      font-size: clamp(24px, 4vw, 38px);
+      line-height: 1.15;
+      font-weight: 800;
+      max-width: 820px;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: #EAE1F7;
+      font-size: 15px;
+      max-width: 780px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .stat-num {
+      font-family: 'Onest', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--yellow);
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #E7DFF5;
+      margin-top: 3px;
+    }
+
+    /* Main Tabs */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 20px 0 22px;
+      background: #EFE9F5;
+      padding: 6px;
+      border-radius: 18px;
+    }
+    .main-tab {
+      border: none;
+      background: transparent;
+      color: var(--violet);
+      font-family: 'Onest', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 16px;
+      border-radius: 13px;
+      cursor: pointer;
+      transition: 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .main-tab.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 4px 14px rgba(59, 33, 105, 0.12);
+    }
+    .tab-badge {
+      background: var(--orange);
+      color: #221533;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Live Signboard Try-On Simulator */
+    .simulator {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .sim-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .sim-title {
+      font-family: 'Onest', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .sim-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+    .sim-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .sim-input {
+      font-family: 'Onest', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--violet);
+      width: 220px;
+      color: var(--ink);
+      background: #FFFDF9;
+    }
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .q-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .q-chip:hover, .q-chip.active {
+      background: var(--violet);
+      color: #FFFFFF;
+      border-color: var(--violet);
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .sign-card {
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid rgba(34, 21, 51, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sign-label {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .sign-board {
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 70px;
+    }
+    .sign-word {
+      font-size: 23px;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      word-break: break-word;
+    }
+    .sign-v1 { background: #FFF9ED; color: #3B2169; border-bottom: 6px solid #FF8526; box-shadow: inset 0 -2px 0 #FFCD43; font-family: 'Onest', sans-serif; font-weight: 800; }
+    .sign-v2 { background: #4E22BD; color: #FFFCF5; border-bottom: 6px solid #FF701B; box-shadow: inset 0 -3px 0 #FFDD43; font-family: 'Rubik', sans-serif; font-weight: 900; }
+    .sign-v3 { background: #3E1C46; color: #FBF4E8; border: 2px solid #F0C875; border-bottom: 6px solid #EA8B31; font-family: 'Lora', serif; font-weight: 700; }
+    .sign-v4 { background: #FFFBF1; color: #492180; border-bottom: 8px solid #FFD528; box-shadow: inset 0 -3px 0 #FF781B; font-family: 'Nunito', sans-serif; font-weight: 900; }
+    .sign-phrase {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Visual Concept Cards */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .v-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s;
+    }
+    .v-card.selected {
+      border: 2.5px solid var(--orange);
+      box-shadow: 0 14px 36px rgba(255, 125, 34, 0.18);
+    }
+    .v-img-wrap {
+      position: relative;
+      background: #F4EFE6;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .v-img-wrap img {
+      width: 100%;
+      display: block;
+      height: auto;
+      transition: transform 0.28s ease;
+    }
+    .v-img-wrap:hover img {
+      transform: scale(1.015);
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(34, 21, 51, 0.78);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .v-top-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #FFFFFF;
+      color: var(--violet);
+      font-family: 'Onest', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .v-top-badge.winner {
+      background: var(--yellow);
+      color: #221533;
+    }
+    .v-body {
+      padding: 22px 24px 24px;
+    }
+    .v-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .v-title {
+      font-family: 'Onest', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+    .v-tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 5px 10px 5px 6px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .swatch-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.14);
+    }
+    .v-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .v-box {
+      background: #FAF7F2;
+      border: 1px solid #EDE5F2;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+    .v-box h4 {
+      margin: 0 0 6px;
+      font-family: 'Onest', sans-serif;
+      font-size: 13px;
+      color: var(--violet);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .scores-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .score-pill {
+      background: #F4EEFF;
+      color: var(--violet);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 10px;
+    }
+    .btn-fav {
+      border: 2px solid var(--violet);
+      background: #FFFFFF;
+      color: var(--violet);
+      font-family: 'Onest', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-fav:hover {
+      background: #F4EEFF;
+    }
+    .btn-fav.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #221533;
+    }
+
+    /* Naming Section */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .f-btn {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .f-btn.active {
+      background: var(--violet);
+      color: #FFFFFF;
+      border-color: var(--violet);
+    }
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .naming-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .n-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(34, 21, 51, 0.04);
+      transition: 0.16s ease;
+    }
+    .n-card.fav {
+      border: 2px solid var(--orange);
+      background: #FFFDF8;
+    }
+    .n-card.rejected {
+      opacity: 0.85;
+      background: #FDFBFA;
+    }
+    .n-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .n-word {
+      font-family: 'Onest', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--violet);
+    }
+    .n-latin {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-top: 3px;
+    }
+    .status-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .st-green { background: var(--green-bg); color: var(--green-ink); }
+    .st-yellow { background: var(--amber-bg); color: var(--amber-ink); }
+    .st-red { background: var(--red-bg); color: var(--red-ink); }
+    .n-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mini-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .n-desc {
+      font-size: 13.5px;
+      margin: 0;
+      color: var(--ink);
+    }
+    .n-slogan {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--violet);
+      background: #F6F1FF;
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+    .n-check {
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+    .n-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-sm {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: 'Onest', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-sm:hover { border-color: var(--violet); background: #F6F1FF; }
+    .btn-sm.fav-on {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #221533;
+    }
+
+    /* Info panels & Tables */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      margin-top: 22px;
+      box-shadow: var(--shadow);
+    }
+    .panel h3 {
+      font-family: 'Onest', sans-serif;
+      font-size: 19px;
+      margin: 0 0 12px;
+      color: var(--violet);
+    }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .arch-item {
+      background: #FAF7F2;
+      border: 1px solid #EDE5F2;
+      border-radius: 15px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+    .arch-item strong {
+      display: block;
+      color: var(--violet);
+      margin-bottom: 4px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #F6F1FF;
+      color: var(--violet);
+      font-family: 'Onest', sans-serif;
+      font-size: 12.5px;
+    }
+    .reserve-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .r-pill {
+      background: #F6F1FF;
+      color: var(--violet);
+      border: 1px solid #E4DAF5;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .r-pill:hover {
+      background: var(--violet);
+      color: #FFFFFF;
+    }
+
+    /* Sticky Vote Bar */
+    .vote-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(34, 21, 51, 0.96);
+      color: #FFFFFF;
+      backdrop-filter: blur(12px);
+      border-top: 2px solid var(--orange);
+      padding: 12px 18px;
+    }
+    .vote-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .vote-summary {
+      font-size: 13px;
+      color: #EAE1F7;
+    }
+    .vote-summary strong {
+      color: var(--yellow);
+    }
+    .vote-btn {
+      background: var(--orange);
+      color: #221533;
+      border: none;
+      font-family: 'Onest', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .vote-btn:hover { background: #FF9444; }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 12, 31, 0.92);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 84vh;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .lb-caption {
+      color: #FFFFFF;
+      font-family: 'Onest', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(255,255,255,0.16);
+      color: #FFFFFF;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    @media (max-width: 640px) {
+      .hero-card { padding: 20px 18px; }
+      .main-tabs { grid-template-columns: 1fr; }
+      .v-body { padding: 18px; }
+      .sim-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-pill" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Бренд-лаборатория · 10–30 лет</span>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" href="../concepts/">6 концепций UI</a>
+        <a class="nav-link" href="../">Кликабельный MVP →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-tag">✦ Совместная работа 3 ИИ-моделей · Astra · DeepSeek · Opus 5.5</div>
+        <h1>Нейминг и фиолетово-оранжевый бренд на 10–30 лет</h1>
+        <p>Единая экосистема на базе ОБФ «Ярдам-Помощь» (0% комиссии эквайринга, 100% на продуктовые карты): сеть из 10–30+ продуктовых магазинов, мобильное приложение со «Сборной корзиной», накопительной картой (10%→100%) и YouTube-плашками. Выбирайте фаворитов ниже — выбор копируется для Telegram в один клик.</p>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num">143</div>
+            <div class="stat-label">коротких имени сгенерировано</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">15 🟢 + 14 🟡</div>
+            <div class="stat-label">проверено по Роспатенту, сторам и DNS</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">4</div>
+            <div class="stat-label">фиолетово-оранжевых бренд-борда V1–V4</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">10–30</div>
+            <div class="stat-label">магазинов в горизонте без ребрендинга</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="main-tabs" role="tablist">
+      <button class="main-tab active" data-tab="visuals" role="tab" aria-selected="true">
+        🎨 Визуал на 10–30 лет (V1–V4) <span class="tab-badge">4 борда</span>
+      </button>
+      <button class="main-tab" data-tab="naming" role="tab" aria-selected="false">
+        🏷️ Проверенный нейминг <span class="tab-badge">143 идеи</span>
+      </button>
+    </div>
+
+    <!-- LIVE SIGNBOARD SIMULATOR -->
+    <section class="simulator" id="simulator">
+      <div class="sim-head">
+        <div>
+          <h2 class="sim-title">✨ Живая примерка названия на 4 фиолетово-оранжевых вывески</h2>
+          <p class="sim-sub">Введите любое короткое слово или нажмите на кандидата — посмотрите, как оно читается на фасаде магазина сразу в 4 стилях (V1–V4).</p>
+        </div>
+      </div>
+      <div class="sim-controls">
+        <input class="sim-input" id="signInput" type="text" value="АЛМАЯР" maxlength="14" aria-label="Введите название для вывески" />
+        <div class="quick-chips" id="quickChips"></div>
+      </div>
+      <div class="sim-grid">
+        <div class="sign-card">
+          <div class="sign-label">V1 · Вкусный эко-ритейл (4,65/5)</div>
+          <div class="sign-board sign-v1"><span class="sign-word" data-sign>АЛМАЯР</span></div>
+          <div class="sign-phrase">«Пойду в <strong data-sign-inline>Алмаяр</strong> за хлебом»</div>
+        </div>
+        <div class="sign-card">
+          <div class="sign-label">V2 · Энергия комьюнити (3,90/5)</div>
+          <div class="sign-board sign-v2"><span class="sign-word" data-sign>АЛМАЯР</span></div>
+          <div class="sign-phrase">«Закрыл 5-ю карту в <strong data-sign-inline>Алмаяр</strong>»</div>
+        </div>
+        <div class="sign-card">
+          <div class="sign-label">V3 · Глубокая слива и янтарь (4,20/5)</div>
+          <div class="sign-board sign-v3"><span class="sign-word" data-sign>АЛМАЯР</span></div>
+          <div class="sign-phrase">«Золотая плашка · <strong data-sign-inline>Алмаяр</strong>»</div>
+        </div>
+        <div class="sign-card">
+          <div class="sign-label">V4 · Игровой фреш-маркет (3,95/5)</div>
+          <div class="sign-board sign-v4"><span class="sign-word" data-sign>АЛМАЯР</span></div>
+          <div class="sign-phrase">«Скинул 200 ₽ в корзину <strong data-sign-inline>Алмаяр</strong>»</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: VISUALS V1-V4 -->
+    <section class="tab-panel active" id="tab-visuals">
+      <div class="visual-grid" id="visualGrid"></div>
+
+      <div class="panel">
+        <h3>Сводная матрица на 10–30 лет и 30 магазинов (Codex Astra)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Концепция</th>
+                <th>Сразу виден продуктовый (15%)</th>
+                <th>Отстройка от WB / Ozon (15%)</th>
+                <th>Все возрасты (15%)</th>
+                <th>Виральность (10%)</th>
+                <th>Престиж плашек (10%)</th>
+                <th>Дешевизна тиража на 30 точек (15%)</th>
+                <th>Долговечность 10+ лет (20%)</th>
+                <th>Итог</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>V1 · Вкусный эко-ритейл</strong></td>
+                <td>5</td><td>4</td><td>5</td><td>4</td><td>4</td><td>5</td><td>5</td><td><strong>4,65 / 5</strong></td>
+              </tr>
+              <tr>
+                <td><strong>V3 · Слива и янтарь</strong></td>
+                <td>4</td><td>5</td><td>4</td><td>3</td><td>5</td><td>3</td><td>5</td><td><strong>4,20 / 5</strong></td>
+              </tr>
+              <tr>
+                <td><strong>V4 · Игровой фреш-маркет</strong></td>
+                <td>5</td><td>4</td><td>4</td><td>5</td><td>3</td><td>4</td><td>3</td><td><strong>3,95 / 5</strong></td>
+              </tr>
+              <tr>
+                <td><strong>V2 · Энергия комьюнити</strong></td>
+                <td>3</td><td>5</td><td>4</td><td>5</td><td>4</td><td>4</td><td>3</td><td><strong>3,90 / 5</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:14px 0 0; font-size:13.5px; color:var(--muted);">
+          <strong>Совет координатора:</strong> лучший долгосрочный гибрид — взять <strong>V1</strong> как вечную, светлую и экономичную основу для 30 фасадов и приложения (легко меняется название на любое 4–7-буквенное слово!), добавить <strong>качество сатинированной латунной плашки из V3</strong> и <strong>мгновенную коллекцию марок/шагов из V4</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 2: NAMING -->
+    <section class="tab-panel" id="tab-naming">
+      <div class="filter-bar">
+        <div class="filter-row">
+          <span class="filter-label">Проверка:</span>
+          <button class="f-btn active" data-status="all">Все (41)</button>
+          <button class="f-btn" data-status="green">🟢 Чисто (15)</button>
+          <button class="f-btn" data-status="yellow">🟡 Проверить ФИПС (14)</button>
+          <button class="f-btn" data-status="red">🔴 Отсеяно / занято (12)</button>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Ветка:</span>
+          <button class="f-btn active" data-cat="all">Все ветки</button>
+          <button class="f-btn" data-cat="east">Восточный код (Tooba)</button>
+          <button class="f-btn" data-cat="turk">Тюркский / Казань</button>
+          <button class="f-btn" data-cat="neo">Неологизмы Ozon-стиля</button>
+          <button class="f-btn" data-cat="food">Продукты и комьюнити</button>
+          <button class="f-btn" data-cat="short">Ультра-короткие (3–5 б.)</button>
+        </div>
+        <div class="filter-row">
+          <input class="search-input" id="nameSearch" type="search" placeholder="Поиск по названию, смыслу или комментарию проверки..." />
+        </div>
+      </div>
+
+      <div class="naming-grid" id="namingGrid"></div>
+
+      <div class="panel">
+        <h3>Бренд-архитектура: короткое имя в 1 слово + полная прозрачность (Opus 5.5)</h3>
+        <div class="arch-grid">
+          <div class="arch-item">
+            <strong>1. Вывеска, иконка, карта</strong>
+            Строго <b>одно короткое слово</b> (например, <i>АЛМАЯР</i>, <i>ДЕЛИМ</i> или <i>КОРЗО</i>) + фирменный знак. Никаких длинных «Добромаркет Ярдэм» на фасаде!
+          </div>
+          <div class="arch-item">
+            <strong>2. Второй слой — эндорсмент</strong>
+            Мелкая подпись внизу карты, в футере и на двери магазина: <i>«Социальный проект ОБФ „Ярдам-Помощь“»</i>.
+          </div>
+          <div class="arch-item">
+            <strong>3. Экран оплаты в приложении</strong>
+            Крупно и честно: <i>«Получатель: ОБФ „Ярдам-Помощь“ · ИНН 1658087725 · 0% комиссии · 100% на продуктовые карты»</i>.
+          </div>
+          <div class="arch-item">
+            <strong>4. Охрана до анонса</strong>
+            Подаём 1–3 фаворита патентному поверенному по классам МКТУ <b>35, 36, 09, 42, 43</b> (+ 16/29–31) и выкупаем <code>.ru/.рф/.app</code> до рекламы.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Творческий резерв (ещё ~75 сгенерированных идей — кликните, чтобы примерить на вывеску)</h3>
+        <p style="margin:0; font-size:13px; color:var(--muted);">Эти варианты не вошли в главный проверенный шорт-лист (либо требуют отдельной проверки ФИПС), но могут подтолкнуть к идеальному слову или названию спецпроектов:</p>
+        <div class="reserve-cloud" id="reserveCloud"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="vote-bar">
+    <div class="vote-inner">
+      <div class="vote-summary" id="voteSummary">
+        Визуал: <strong>не выбран</strong> · Названия: <strong>не выбраны</strong> (отметьте фаворитов выше)
+      </div>
+      <button class="vote-btn" id="copyVoteBtn">📋 Скопировать выбор для Telegram</button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lb-close" id="lbClose" aria-label="Закрыть">×</button>
+    <img id="lbImg" src="" alt="" />
+    <div class="lb-caption" id="lbCaption"></div>
+  </div>
+
+  <script>
+    const VISUALS = [
+      {
+        id: 'V1',
+        title: 'V1 · Вкусный Эко-Ритейл на десятилетия',
+        badge: '🏆 Рекомендация на 10–30 лет · 4,65 / 5',
+        winner: true,
+        img: '../concepts/brand_v1_eco_retail.jpg',
+        tagline: '«Каждая долька — часть общей корзины». Апельсин восходит над черничной корзиной.',
+        swatches: [
+          { hex: '#FFF9ED', name: 'Сливки (65%)' },
+          { hex: '#3B2169', name: 'Черника (22%)' },
+          { hex: '#FF8526', name: 'Апельсин (9%)' },
+          { hex: '#FFCD43', name: 'Спелый жёлтый (4%)' }
+        ],
+        appDesc: 'Светлая аппетитная витрина с живым хлебом и грушами. В кабинете 72% карты окрашивают 7,2 дольки апельсина над корзиной; при 100% плод превращается в эмалевую награду.',
+        storeDesc: 'Плоская кремовая кассета, контрастные черничные буквы (12,46:1), короткий оранжевый козырёк над дверью (дешево обновлять на 30 точках). Двухкрасочный пакет и сливочная карта EAN-13.',
+        why10y: 'Самая дешёвая и стабильная система для тиражирования на 30 магазинов. Не путается с Wildberries и Ozon благодаря кремовому фасаду и продуктовому знаку.',
+        scores: ['Молодёжь 4/5', 'Семьи 5/5', 'Старшие 5/5', 'Меценаты 4/5', '30 точек: 5/5']
+      },
+      {
+        id: 'V2',
+        title: 'V2 · Энергия Большого Комьюнити',
+        badge: '🔥 Самый вирусный в соцсетях · 3,90 / 5',
+        winner: false,
+        img: '../concepts/brand_v2_community_pop.jpg',
+        tagline: '«Я добавил своё звено». Два сцепленных звена — мандариновое и солнечное на королевском фиолетовом.',
+        swatches: [
+          { hex: '#4E22BD', name: 'Королевский фиолет (40%)' },
+          { hex: '#FFFCF5', name: 'Тёплый белый (40%)' },
+          { hex: '#FF701B', name: 'Мандарин (12%)' },
+          { hex: '#FFDD43', name: 'Солнце (8%)' }
+        ],
+        appDesc: 'Мощный фиолетовый hero-модуль с жёлтой суммой 10 000 ₽ и тактильными 3D-звеньями. В кабинете цепочка растёт вверх к 100%, а открыткой общего сбора хочется делиться в сторис.',
+        storeDesc: 'Яркий фиолетовый фриз с тёплыми белыми световыми буквами и мандариновым порталом входа. На пластиковой карте крупные звенья уходят под обрез; у мецената — рельефная вставка на золотой плашке.',
+        why10y: 'Мгновенная узнаваемость и энергия федерального маркетплейса. Важно: на витрине обязательно давать крупные продукты/надпись «Продукты», чтобы фасад не путали с ПВЗ.',
+        scores: ['Молодёжь 5/5', 'Семьи 4/5', 'Старшие 3/5', 'Меценаты 4/5', '30 точек: 4/5']
+      },
+      {
+        id: 'V3',
+        title: 'V3 · Вне времени: Глубокая Слива и Тёплый Янтарь',
+        badge: '💎 Лучший для меценатов и 20+ лет · 4,20 / 5',
+        winner: false,
+        img: '../concepts/brand_v3_plum_amber.jpg',
+        tagline: '«Свет в окне гастронома». Янтарная арка обрамляет чашу с плодами — вечная архитектура и благородство.',
+        swatches: [
+          { hex: '#FBF4E8', name: 'Тёплое молоко (55%)' },
+          { hex: '#3E1C46', name: 'Глубокая слива (32%)' },
+          { hex: '#EA8B31', name: 'Янтарный апельсин (9%)' },
+          { hex: '#F0C875', name: 'Мягкое золото (4%)' }
+        ],
+        appDesc: 'Редакционная чистота, антиква Lora + Golos Text, билетные кнопки номиналов. В кабинете медальон в арке на 72% и 5 строгих металлических плашек (от меди до алмаза).',
+        storeDesc: 'Матовый сливовый фриз с молочными буквами (контраст 13,16:1), тонкая золотая кромка и янтарная накладная арка входа. Тяжёлая латунная плашка со сливовой эмалью выглядит достойно в любом кабинете.',
+        why10y: 'Не стареет вообще — будет свежа и через 20 лет. Единственный нюанс: открытая витрина с понятными ценами на хлеб и яблоки, чтобы магазин не казался «слишком дорогим».',
+        scores: ['Молодёжь 3/5', 'Семьи 4/5', 'Старшие 5/5', 'Меценаты 5/5', '30 точек: 3/5']
+      },
+      {
+        id: 'V4',
+        title: 'V4 · Игровой Фреш-Маркет',
+        badge: '🎮 Максимум дофамина на малых суммах · 3,95 / 5',
+        winner: false,
+        img: '../concepts/brand_v4_fresh_game.jpg',
+        tagline: '«Соберите свой урожай». Волнистая фруктовая марка с фиолетовой галочкой — 10 марок = целая карта.',
+        swatches: [
+          { hex: '#FFFBF1', name: 'Светлая витрина (60%)' },
+          { hex: '#492180', name: 'Фиолетовый (20%)' },
+          { hex: '#FF781B', name: 'Сочный оранжевый (12%)' },
+          { hex: '#FFD528', name: 'Солнечный жёлтый (8%)' }
+        ],
+        appDesc: 'Объёмные тактильные кнопки с 3D-гранью. В кабинете — альбом из 10 слотов по 150 ₽: на 72% закрыто 7 ярких марок и часть 8-й, остаётся всего 420 ₽ до полной печати!',
+        storeDesc: 'Уютный кремовый фасад, дружелюбный фиолетовый логотип и жёлто-молочный полосатый козырёк. Диагональная жёлто-фиолетовая карта и золотая плашка с волнистой эмалевой печатью.',
+        why10y: 'Сильнейший эмоциональный возврат (хочется закрыть последнюю марку). Для деловых благодарностей и старшей аудитории предусмотрен «спокойный режим».',
+        scores: ['Молодёжь 5/5', 'Семьи 5/5', 'Старшие 3/5', 'Меценаты 3/5', '30 точек: 4/5']
+      }
+    ];
+
+    const NAMES = [
+      // GREEN (15)
+      { word: 'АЛМАЯР', latin: 'ALMAYAR', status: 'green', cat: 'turk', author: 'Astra', meaning: 'Авторское соединение тат. алма (яблоко) + яр (берег): яблоня у воды — казанская ДНК без обязательного перевода.', slogan: 'Из одного яблока вырастает сад', phrases: '«Пойду в Алмаяр за хлебом» · «Карта Алмаяр»', check: 'Роспатент 0/0 · Сторы РФ чисто · almayar.ru/.рф/.app свободны (NXDOMAIN). Уточнить «Алма-Яр».' },
+      { word: 'КАРДЕШ', latin: 'KARDESH', status: 'green', cat: 'turk', author: 'DeepSeek', meaning: 'Тюрк. kardeş / тат. кардәш — брат, родня, свой человек по-соседски. Объединяет покупателя, донора и получателя.', slogan: 'Рядом, как родной', phrases: '«Зайду в Кардеш» · «Карта Кардеш»', check: 'Брендов и приложений в РФ не найдено · kardesh.ru свободен (NXDOMAIN). Проверить ФИПС 35/36/42/43.' },
+      { word: 'СОСЕДАР', latin: 'SOSEDAR', status: 'green', cat: 'food', author: 'Astra', meaning: 'Сосед + дар: тёплый районный магазин, где соседи поддерживают друг друга.', slogan: 'У соседей общий стол', phrases: '«Сбегаю в Соседар» · «Закрыл карту в Соседаре»', check: 'Роспатент 0/0 · Сторы чисто · sosedar.ru/.рф/.app свободны. Сравнить с «Соседи»; учесть SOS в латинице.' },
+      { word: 'ЗЕРНИВО', latin: 'ZERNIVO', status: 'green', cat: 'neo', author: 'Astra', meaning: 'Неологизм по модели «огниво»: зерно + нива. Сразу слышится еда и урожай, неизменная форма.', slogan: 'Каждое зерно на счету', phrases: '«Пошли в Зерниво» · «Карта Зерниво»', check: 'Роспатент 0/0 · Сторы чисто · zernivo.ru/.рф свободны. Отдельно проверить «Зернива/Зерново».' },
+      { word: 'ТУЕС', latin: 'TUES', status: 'green', cat: 'short', author: 'DeepSeek', meaning: '4 буквы: берестяной сосуд для ягод, мёда и круп + лат. tu es («ты есть, ты важен»). Самобытно и ёмко.', slogan: 'Собрано с заботой', phrases: '«Зайду в Туес» · «Наполнил Туес на 100%»', check: 'Брендов и приложений нет · tues.ru свободен (NXDOMAIN). Проверить ФИПС.' },
+      { word: 'ЯРБИ', latin: 'YARBI', status: 'green', cat: 'short', author: 'Astra', meaning: '4 буквы: «яркий» + короткий звонкий ритм. Самая компактная вывеска, уместна для магазина, кафе, спорта и карты.', slogan: 'Больше радости по соседству', phrases: '«Скинул в Ярби» · «Карта Ярби»', check: 'Роспатент 0/0 · Сторы РФ чисто · yarbi.ru/.рф/.app свободны. Проверить Yarby / «Ярми».' },
+      { word: 'МИРОМ', latin: 'MIROM', status: 'green', cat: 'food', author: 'DeepSeek', meaning: '«Всем миром» — сообща, всей общиной. Моментально понятно всем возрастам без корня «Добро».', slogan: 'Помогать — всем миром', phrases: '«Пошли в Миром» · «Помогаем Миром»', check: 'Одноимённых брендов и приложений нет · mirom.ru свободен. Регистрировать со знаком (словарное слово).' },
+      { word: 'ИГЕНЛЕ', latin: 'IGENLE', status: 'green', cat: 'turk', author: 'Astra', meaning: 'Тат. «хлебородный»: в Казани считывается как родное слово о хлебе, в других городах звучит как имя бренда.', slogan: 'Хлеб на каждом столе', phrases: '«В Игенле за свежим» · «Карта Игенле»', check: 'Роспатент 0/0 · Сторы чисто · igenle.ru/.рф/.app свободны. Проверить «Алтын Иген» в 35 кл.' },
+      { word: 'ЛАДАРИ', latin: 'LADARI', status: 'green', cat: 'neo', author: 'Astra', meaning: 'Лад + дари: мягкое, светлое звучание, легко переносится с продуктового магазина на кафе и цветы.', slogan: 'Всё для общего стола', phrases: '«Пошли в Ладари» · «Плашка Ладари»', check: 'Роспатент 0/0 · Сторы чисто · ладари.рф/.app свободны (ladari.ru парковка). Сверить с Sadari.' },
+      { word: 'ГОСТИН', latin: 'GOSTIN', status: 'green', cat: 'neo', author: 'DeepSeek', meaning: 'Неологизм от «гостинец» — щедрый подарок к столу, еда и внимание гостю.', slogan: 'Гостинец для каждого', phrases: '«Зайду в Гостин» · «Карта Гостин»', check: 'Брендов и приложений не найдено · gostin.ru свободен. Следить, чтобы не читалось как «гостиница».' },
+      { word: 'ПРИПАС', latin: 'PRIPAS', status: 'green', cat: 'food', author: 'DeepSeek', meaning: 'Запас для дома и семьи, надёжность без лишнего пафоса. Честное продуктовое слово.', slogan: 'В доме всегда припас', phrases: '«Заеду в Припас» · «Карта Припас»', check: 'pripas.ru свободен · прямых сетей нет. Уточнить в ФИПС «Царь Припас» / «Капитан Припасов» (29–30/35).' },
+      { word: 'ЯГОДОМ', latin: 'YAGODOM', status: 'green', cat: 'food', author: 'Astra', meaning: 'Ягода + дом: сочный семейный образ, отлично работает на фиолетово-оранжевой вывеске и упаковке.', slogan: 'Вкус дома рядом', phrases: '«Пошли в Ягодом» · «Карта Ягодом»', check: 'Роспатент 0/0 · Сторы чисто. Домены .ru/.рф на заглушке хостинга — уточнить выкуп.' },
+      { word: 'ЛЮДАРИ', latin: 'LYUDARI', status: 'green', cat: 'neo', author: 'Astra', meaning: 'Люди + дари: выводит на первый план живое городское сообщество.', slogan: 'Вместе накроем на всех', phrases: '«Скинул в Людари» · «Клуб Людари»', check: 'Роспатент 0/0 · Сторы чисто · lyudari.ru/.рф/.app свободны. Не выделять «ДАРИ» цветом (рядом «Дари еду»).' },
+      { word: 'ЗЕРНОЛАД', latin: 'ZERNOLAD', status: 'green', cat: 'food', author: 'Astra', meaning: 'Зерно + лад: спокойное, надёжное слово, близкое старшему поколению и фермерским продуктам.', slogan: 'Где хлеб, там и лад', phrases: '«Хлеб из Зернолада» · «Карта Зернолад»', check: 'Роспатент 0/0 · Сторы РФ чисто · zernolad.ru/.рф/.app свободны. 8 букв — длиннее лидеров.' },
+      { word: 'ЛАВИМ', latin: 'LAVIM', status: 'green', cat: 'short', author: 'Astra', meaning: '5 букв: лавка + любим. Коротко и понятно на карте.', slogan: 'За свежим по пути', phrases: '«Зайду в Лавим» · «Карта Лавим»', check: 'Роспатент 0/0 · lavim.ru/.рф/.app свободны. Включить Lovim в поиск ФИПС; риск диктовки «Ловим».' },
+
+      // YELLOW (14)
+      { word: 'ДЕЛИМ', latin: 'DELIM', status: 'yellow', cat: 'neo', author: 'Opus 5.5', meaning: 'Топ-1 Opus: по-русски «делимся», в латинице Deli — вкусная лавка! Идеально для 100% и сборной корзины.', slogan: 'Делим корзину на всех', phrases: '«Зайду в Делим» · «Делим корзину от 100 ₽»', check: 'Крупной сети нет, делим.рф свободен; delim.ru парковка. Проверить в ФИПС соседство с «Подели» и временным app «Делим вместе».' },
+      { word: 'КОРЗО', latin: 'KORZO', status: 'yellow', cat: 'neo', author: 'Opus 5.5', meaning: 'Топ-2 Opus: ритм Ozon + «корзина» + главная прогулочная улица города (corso).', slogan: 'Главная улица твоих продуктов', phrases: '«Пошёл в Корзо» · «Карта Корзо»', check: 'В РФ крупных сетей и app нет, корзо.рф свободен (korzo.ru занят). Проверить посуду Korzo home (21 кл.) в ФИПС.' },
+      { word: 'КУПО', latin: 'KUPO', status: 'yellow', cat: 'short', author: 'Opus 5.5', meaning: '4 буквы: купить + co-op (кооператив) + купон. Звонко для иконки приложения и плашек.', slogan: 'Соберём вместе', phrases: '«В Купо у дома» · «Плашки Купо»', check: 'купо.рф свободен (kupo.ru занят). Оценить в ФИПС фонетическую близость к Сбер-доставке «Купер» (35 кл.).' },
+      { word: 'КИТАФ', latin: 'KITAF', status: 'yellow', cat: 'east', author: 'Astra', meaning: 'Араб. قِطاف — сбор плодов/урожая. Чистейший «эффект Tooba» без слова «помощь».', slogan: 'Плоды общего дела', phrases: '«Пошли в Китаф» · «Карта Китаф»', check: 'В РФ Роспатент 0/0 и kitaf.ru/.рф/.app свободны! Но есть крупная саудовская программа лояльности Qitaf (stc).' },
+      { word: 'МАИДА', latin: 'MAIDA', status: 'yellow', cat: 'east', author: 'DeepSeek', meaning: 'Араб. māʾida — накрытый стол, трапеза. Мягкое, вкусное, прямой образ гостеприимства.', slogan: 'Стол, за которым хватит всем', phrases: '«Зайду в Маиду» · «Карта Маида»', check: 'Сетевого бренда нет, но есть региональные цеха/кафе в РФ и религиозная ассоциация + maida.ru занят. Проверить 35/43.' },
+      { word: 'НИМА', latin: 'NIMA', status: 'yellow', cat: 'east', author: 'DeepSeek', meaning: 'Араб. niʿma — благо, дар. 4 буквы, очень мягкое, «Tooba-образное» для приложения.', slogan: 'Дар, которым делятся', phrases: '«В Ниму за продуктами» · «Карта Нима»', check: 'nima.ru занят; близко к «Нияма» (доставка еды) и итал. аксессуарам NIMA. Обязательно проверить 35/43.' },
+      { word: 'САФИ', latin: 'SAFI', status: 'yellow', cat: 'east', author: 'DeepSeek', meaning: 'Араб. ṣafī — чистый, искренний. 4 буквы, премиально для халяль-стандарта без узкой религиозности.', slogan: 'Чисто. Честно. Свои', phrases: '«Магазин Сафи» · «Карта Сафи»', check: 'safi.ru свободен (NXDOMAIN), но в РФ высокая заселённость локальных ООО «Сафи» в общепите и одежде — проверять ФИПС.' },
+      { word: 'ЗИЯ', latin: 'ZIYA', status: 'yellow', cat: 'east', author: 'DeepSeek', meaning: 'Араб. ḍiyāʾ — свет, сияние. Всего 3 буквы — сверхкомпактно для иконки и вывески.', slogan: 'Свет, который рядом', phrases: '«Зайду в Зию» · «Карта Зия»', check: 'ООО «ЗИЯ» (СПб), ziya.ru на парковке. Проверить классы 35/36/42 в ФИПС.' },
+      { word: 'ТАМГА', latin: 'TAMGA', status: 'yellow', cat: 'turk', author: 'DeepSeek', meaning: 'Тюрк. тамга — родовой знак, печать качества и своего круга. Сильная графика на вывеске.', slogan: 'Знак, которому доверяют', phrases: '«Карта Тамга» · «Магазин Тамга»', check: 'Есть АНО «Тамга» (СПб), лавка подарков, игра в App Store, tamga.ru занят. Проверить 35/36.' },
+      { word: 'ОЧАК', latin: 'OCHAK', status: 'yellow', cat: 'turk', author: 'DeepSeek', meaning: 'Общетюрк. очак (тат. учак) — очаг, тепло дома и еды. 4 буквы.', slogan: 'Тепло, где все свои', phrases: '«Пошли в Очак» · «Карта Очак»', check: 'Прямых сетей нет, ochak.ru парковка. Проверить ФИПС (созвучие с «Очаково»).' },
+      { word: 'САНДЫК', latin: 'SANDYK', status: 'yellow', cat: 'turk', author: 'DeepSeek', meaning: 'Тат. сандык — полный сундук, ларец достатка. Хорошая метафора накопительной карты.', slogan: 'Полный сандык на каждый день', phrases: '«Наполнил Сандык» · «Магазин Сандык»', check: 'Сети в РФ нет, но есть KZ-приложения Sandyq и занятый sandyk.ru. Проверить ФИПС.' },
+      { word: 'РАВАБИ', latin: 'RAWABI', status: 'yellow', cat: 'east', author: 'Astra', meaning: 'Араб. روابي — холмы. Красивый трёхсложный ритм.', slogan: 'Свежесть со всех холмов', phrases: '«Пошли в Раваби» · «Карта Раваби»', check: 'В РФ 0/0 и rawabi.ru/.рф/.app свободны, но за рубежом есть Rawabi Shopping и Rawabi Foundation.' },
+      { word: 'ДОЛЯ', latin: 'DOLYA', status: 'yellow', cat: 'food', author: 'Opus 5.5', meaning: 'Своя доля, честное участие — идеально объясняет сборную корзину из долей по 100–300 ₽.', slogan: 'Твоя доля в общем деле', phrases: '«Внёс долю в корзину» · «Моя Доля: 72%»', check: 'Крупной продуктовой сети нет, но у Т-Банка сервис «Долями» в 36 кл. — риск для платёжных карт.' },
+      { word: 'САДАРИ', latin: 'SADARI', status: 'yellow', cat: 'food', author: 'Astra', meaning: 'Сад + дари: светлый продуктовый образ.', slogan: 'Дары сада каждый день', phrases: '«Зайду в Садари» · «Карта Садари»', check: 'В РФ действует ТЗ №975063 (32/33 кл.) и линейка лимонадов sadari.ru — пересечение на полке.' },
+
+      // RED (12) — verified traps to avoid
+      { word: 'МИЗАН', latin: 'MIZAN', status: 'red', cat: 'east', author: 'Opus / Astra', meaning: 'Араб. «весы, справедливость» — красивая легенда, но поймано на перекрёстной проверке!', slogan: '—', phrases: 'Отбраковано на проверке', check: '🔴 В РФ уже работает благотворительный фонд «Равновесие (Мизан)» (fondmizan.ru) + ТЗ №1274222 (09 кл.) + app Mizan!' },
+      { word: 'САБАН', latin: 'SABAN', status: 'red', cat: 'turk', author: 'Opus 5.5', meaning: 'Тат. «плуг», корень Сабантуя.', slogan: '—', phrases: 'Отбраковано на проверке', check: '🔴 ТЗ «САБАН» занят в 30 кл. (продукты) + ООО «Сабан» торгует продуктами оптом прямо в Казани.' },
+      { word: 'СПОЛНА', latin: 'SPOLNA', status: 'red', cat: 'food', author: 'Opus 5.5', meaning: '«В полной мере» — под 100% карты.', slogan: '—', phrases: 'Отбраковано на проверке', check: '🔴 Собственная торговая марка сети «Лента» в продуктах.' },
+      { word: 'ВПРОК', latin: 'VPROK', status: 'red', cat: 'food', author: 'DeepSeek', meaning: 'Впрок, с запасом.', slogan: '—', phrases: 'Отбраковано на проверке', check: '🔴 Гипермаркет Vprok.ru (X5 / Перекрёсток) + 8 ТЗ ТД «Впрок» (Набережные Челны).' },
+      { word: 'КУПЕР', latin: 'KUPER', status: 'red', cat: 'turk', author: 'Astra', meaning: 'Тат. күпер (мост).', slogan: '—', phrases: 'Отбраковано на проверке', check: '🔴 Прямой конкурент — доставка продуктов «Купер» (Сбер, kuper.ru), ТЗ №1075111 (09, 35, 42, 43).' },
+      { word: 'ЯМЛЕ', latin: 'YAMLE', status: 'red', cat: 'turk', author: 'Astra', meaning: 'Тат. ямьле — приятный, вкусный.', slogan: '—', phrases: 'Отбраковано на проверке', check: '🔴 Занято ТЗ №1081929 (35 кл., программы лояльности!), №1194706 (42 кл.), №998116 (43 кл.).' },
+      { word: 'РЯДОМ', latin: 'RYADOM', status: 'red', cat: 'food', author: 'DeepSeek', meaning: 'Рядом с домом.', slogan: '—', phrases: 'Отбраковано на проверке', check: '🔴 Действующие приложения доставки еды «Рядом!» и «Рядом: продукты за 15 минут».' },
+      { word: 'ЛУМИ', latin: 'LUMI', status: 'red', cat: 'short', author: 'Astra', meaning: 'Светлое 4-буквенное имя.', slogan: '—', phrases: 'Отбраковано на проверке', check: '🔴 40 записей в Роспатенте (ТЗ №914117 в 36 и 43 кл.), «Луми от Яндекс Практикума», кинотеатр Lumi.' },
+      { word: 'ЛОМТИК', latin: 'LOMTIK', status: 'red', cat: 'food', author: 'Astra', meaning: 'Доля целого.', slogan: '—', phrases: 'Отбраковано на проверке', check: '🔴 35 записей в Роспатенте (ТЗ №355511), продуктовый магазин «Ломтик» в Москве, игра в RuStore.' },
+      { word: 'ЛАДОМИ', latin: 'LADOMI', status: 'red', cat: 'neo', author: 'Astra', meaning: 'Лад и дом.', slogan: '—', phrases: 'Отбраковано на проверке', check: '🔴 Точное имя действующего финансового приложения «Ладоми — семейный бюджет» в RuStore и Google Play.' },
+      { word: 'КОЯШ', latin: 'KOYASH', status: 'red', cat: 'turk', author: 'DeepSeek', meaning: 'Тат. солнце.', slogan: '—', phrases: 'Отбраковано на проверке', check: '🔴 Магазины в Казани и Лениногорске, бренд на Ozon, салат «Кояш» в Магните.' },
+      { word: 'БАРАКА', latin: 'BARAKA', status: 'red', cat: 'east', author: 'Opus 5.5', meaning: 'Араб. благодать, изобилие.', slogan: '—', phrases: 'Отбраковано на проверке', check: '🔴 Сильно занято халяль-кафе и магазинами по РФ + узкорелигиозная окраска.' }
+    ];
+
+    const RESERVE = [
+      'Сунбула','Нава','Равза','Джана','Тамчы','Табын','Учак','Алмалы','Ладиво','Рядели','Тумело','Велюми',
+      'Лукошко','Долька','Припёк','Грушево','Ярми','Ямби','Ладви','Умли','Ойко','Плюмо','Ярдо','Стопро',
+      'Вдоволь','Изюм','Сотка','Хлебосол','Кунак','Ширин','Бахча','Файз','Шамс','Сана','Нама','Амаль',
+      'Чишма','Балкыш','Урман','Бахет','Няма','Нями','Ярма','Люма','Номи','Уми','Фуди','Фудо','Ладо',
+      'Сыто','Сусек','Горсть','Короб','Ларец','Сноп','Колос','Чаша','Мята','Ближе','Свои','Наше','Вместе',
+      'Круг','Нить','Приток','Порыв','Ладом','Сообща','Нара','Алма','Манна','Дари','Тава','Лови','Това','Фая'
+    ];
+
+    const state = {
+      selectedVisual: null,
+      favNames: new Set(),
+      statusFilter: 'all',
+      catFilter: 'all',
+      search: ''
+    };
+
+    // Tabs
+    document.querySelectorAll('.main-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.main-tab').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Signboard simulator
+    const signInput = document.getElementById('signInput');
+    const quickChipWords = ['АЛМАЯР', 'ДЕЛИМ', 'КОРЗО', 'КАРДЕШ', 'СОСЕДАР', 'ЯРБИ', 'ТУЕС', 'МИРОМ', 'КИТАФ', 'МАИДА'];
+    const quickChipsEl = document.getElementById('quickChips');
+
+    function setSignWord(raw) {
+      const clean = (raw || 'АЛМАЯР').trim() || 'АЛМАЯР';
+      const upper = clean.toUpperCase();
+      const titled = clean.charAt(0).toUpperCase() + clean.slice(1).toLowerCase();
+      signInput.value = upper;
+      document.querySelectorAll('[data-sign]').forEach(el => el.textContent = upper);
+      document.querySelectorAll('[data-sign-inline]').forEach(el => el.textContent = titled);
+      document.querySelectorAll('.q-chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.word === upper);
+      });
+    }
+
+    quickChipWords.forEach(w => {
+      const b = document.createElement('button');
+      b.className = 'q-chip' + (w === 'АЛМАЯР' ? ' active' : '');
+      b.textContent = w;
+      b.dataset.word = w;
+      b.addEventListener('click', () => setSignWord(w));
+      quickChipsEl.appendChild(b);
+    });
+    signInput.addEventListener('input', e => setSignWord(e.target.value));
+
+    // Render Visuals
+    const visualGrid = document.getElementById('visualGrid');
+    function renderVisuals() {
+      visualGrid.innerHTML = '';
+      VISUALS.forEach(v => {
+        const isSel = state.selectedVisual === v.id;
+        const card = document.createElement('article');
+        card.className = 'v-card' + (isSel ? ' selected' : '');
+        card.innerHTML = `
+          <div class="v-img-wrap" data-zoom-img="${v.img}" data-zoom-cap="${v.title}">
+            <span class="v-top-badge ${v.winner ? 'winner' : ''}">${v.badge}</span>
+            <img src="${v.img}" alt="${v.title}" loading="lazy" />
+            <span class="zoom-hint">🔍 Увеличить борд</span>
+          </div>
+          <div class="v-body">
+            <div class="v-header">
+              <div>
+                <h3 class="v-title">${v.title}</h3>
+                <p class="v-tagline">${v.tagline}</p>
+              </div>
+              <button class="btn-fav ${isSel ? 'active' : ''}" data-pick-visual="${v.id}">
+                ${isSel ? '✓ Выбран фаворитом' : '★ Выбрать визуал'}
+              </button>
+            </div>
+            <div class="swatches">
+              ${v.swatches.map(s => `<span class="swatch"><span class="swatch-dot" style="background:${s.hex}"></span>${s.name} · ${s.hex}</span>`).join('')}
+            </div>
+            <div class="v-cols">
+              <div class="v-box"><h4>Приложение и игра</h4>${v.appDesc}</div>
+              <div class="v-box"><h4>Сеть из 10–30 магазинов и карта</h4>${v.storeDesc}</div>
+              <div class="v-box"><h4>Горизонт 10–20 лет</h4>${v.why10y}</div>
+            </div>
+            <div class="scores-row">
+              ${v.scores.map(sc => `<span class="score-pill">${sc}</span>`).join('')}
+            </div>
+          </div>
+        `;
+        visualGrid.appendChild(card);
+      });
+
+      visualGrid.querySelectorAll('[data-pick-visual]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.pickVisual;
+          state.selectedVisual = state.selectedVisual === id ? null : id;
+          renderVisuals();
+          updateVoteBar();
+        });
+      });
+
+      visualGrid.querySelectorAll('[data-zoom-img]').forEach(el => {
+        el.addEventListener('click', () => openLightbox(el.dataset.zoomImg, el.dataset.zoomCap));
+      });
+    }
+
+    // Render Names
+    const namingGrid = document.getElementById('namingGrid');
+    const CAT_LABELS = {
+      east: 'Восточный код',
+      turk: 'Тюркский / Казань',
+      neo: 'Неологизм',
+      food: 'Продукты / комьюнити',
+      short: 'Короткий код'
+    };
+    const STATUS_META = {
+      green: { cls: 'st-green', text: '🟢 Чисто (до ФИПС)' },
+      yellow: { cls: 'st-yellow', text: '🟡 Проверить ФИПС' },
+      red: { cls: 'st-red', text: '🔴 Занято / отсеять' }
+    };
+
+    function renderNames() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = NAMES.filter(n => {
+        if (state.statusFilter !== 'all' && n.status !== state.statusFilter) return false;
+        if (state.catFilter !== 'all' && n.cat !== state.catFilter) return false;
+        if (q) {
+          const hay = `${n.word} ${n.latin} ${n.meaning} ${n.slogan} ${n.check} ${n.author}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      namingGrid.innerHTML = '';
+      if (!filtered.length) {
+        namingGrid.innerHTML = '<div class="panel" style="grid-column:1/-1;text-align:center;">Ничего не найдено по выбранным фильтрам — сбросьте фильтр или запрос.</div>';
+        return;
+      }
+
+      filtered.forEach(n => {
+        const isFav = state.favNames.has(n.word);
+        const st = STATUS_META[n.status];
+        const card = document.createElement('article');
+        card.className = 'n-card' + (isFav ? ' fav' : '') + (n.status === 'red' ? ' rejected' : '');
+        card.innerHTML = `
+          <div>
+            <div class="n-top">
+              <div>
+                <div class="n-word">${n.word}</div>
+                <div class="n-latin">${n.latin}</div>
+              </div>
+              <span class="status-tag ${st.cls}">${st.text}</span>
+            </div>
+            <div class="n-meta" style="margin:10px 0 8px;">
+              <span class="mini-tag">${CAT_LABELS[n.cat]}</span>
+              <span class="mini-tag">Автор: ${n.author}</span>
+              <span class="mini-tag">${n.word.length} букв</span>
+            </div>
+            <p class="n-desc">${n.meaning}</p>
+            ${n.slogan !== '—' ? `<div class="n-slogan" style="margin-top:8px;">«${n.slogan}»</div>` : ''}
+            <div class="n-check" style="margin-top:8px;">
+              <div><strong>Речь:</strong> ${n.phrases}</div>
+              <div style="margin-top:4px;"><strong>Проверка:</strong> ${n.check}</div>
+            </div>
+          </div>
+          <div class="n-actions">
+            <button class="btn-sm" data-try="${n.word}">👁️ На вывеску</button>
+            ${n.status !== 'red' ? `<button class="btn-sm ${isFav ? 'fav-on' : ''}" data-fav-name="${n.word}">${isFav ? '★ В фаворитах' : '☆ В избранное'}</button>` : ''}
+          </div>
+        `;
+        namingGrid.appendChild(card);
+      });
+
+      namingGrid.querySelectorAll('[data-try]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setSignWord(btn.dataset.try);
+          document.getElementById('simulator').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      namingGrid.querySelectorAll('[data-fav-name]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const w = btn.dataset.favName;
+          if (state.favNames.has(w)) state.favNames.delete(w);
+          else state.favNames.add(w);
+          renderNames();
+          updateVoteBar();
+        });
+      });
+    }
+
+    // Filters
+    document.querySelectorAll('[data-status]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-status]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.statusFilter = btn.dataset.status;
+        renderNames();
+      });
+    });
+    document.querySelectorAll('[data-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cat]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.catFilter = btn.dataset.cat;
+        renderNames();
+      });
+    });
+    document.getElementById('nameSearch').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderNames();
+    });
+
+    // Reserve cloud
+    const reserveCloud = document.getElementById('reserveCloud');
+    RESERVE.forEach(w => {
+      const el = document.createElement('button');
+      el.className = 'r-pill';
+      el.textContent = w;
+      el.title = 'Примерить на вывеску';
+      el.addEventListener('click', () => {
+        setSignWord(w);
+        document.getElementById('simulator').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      reserveCloud.appendChild(el);
+    });
+
+    // Vote bar
+    const voteSummary = document.getElementById('voteSummary');
+    const copyVoteBtn = document.getElementById('copyVoteBtn');
+    function updateVoteBar() {
+      const vObj = VISUALS.find(v => v.id === state.selectedVisual);
+      const vText = vObj ? vObj.title : 'не выбран';
+      const nList = Array.from(state.favNames);
+      const nText = nList.length ? nList.join(', ') : 'не выбраны';
+      voteSummary.innerHTML = `Визуал: <strong>${vText}</strong> · Названия (${nList.length}): <strong>${nText}</strong>`;
+    }
+
+    copyVoteBtn.addEventListener('click', async () => {
+      const vObj = VISUALS.find(v => v.id === state.selectedVisual);
+      const nList = Array.from(state.favNames);
+      const text = [
+        'Мой выбор по бренду (10–30 лет):',
+        `• Визуал: ${vObj ? vObj.title : 'ещё смотрю'}`,
+        `• Фавориты по названию: ${nList.length ? nList.join(', ') : 'ещё выбираю'}`,
+        `• Примерял на вывеске: ${signInput.value.trim() || '—'}`,
+        'Витрина: https://levital122.github.io/yardam-mvp/brand/'
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        copyVoteBtn.textContent = '✓ Скопировано! Вставь в Telegram';
+        setTimeout(() => copyVoteBtn.textContent = '📋 Скопировать выбор для Telegram', 2600);
+      } catch {
+        prompt('Скопируйте текст для Telegram:', text);
+      }
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCaption = document.getElementById('lbCaption');
+    function openLightbox(src, cap) {
+      lbImg.src = src;
+      lbImg.alt = cap;
+      lbCaption.textContent = cap;
+      lightbox.classList.add('open');
+    }
+    function closeLightbox() { lightbox.classList.remove('open'); }
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    renderVisuals();
+    renderNames();
+    updateVoteBar();
+  </script>
+</body>
+</html>
