@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>143 варианта названия · Проверка по Роспатенту, сторам и DNS</title>
+  <link rel="icon" href="../icon.svg" />
+  <style>
+    :root {
+      --bg: #FAF7FC;
+      --surface: #FFFFFF;
+      --soft: #F3EEFA;
+      --ink: #221436;
+      --muted: #5F5373;
+      --border: #E5DCF0;
+      --purple: #6D28D9;
+      --purple-dark: #4C1D95;
+      --orange: #F97316;
+      --green-bg: #E7F8EE;
+      --green-ink: #126A3B;
+      --amber-bg: #FFF3D6;
+      --amber-ink: #945200;
+      --red-bg: #FDEBEB;
+      --red-ink: #A32323;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 100px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 252, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Onest', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--purple-dark);
+      text-decoration: none;
+    }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--purple-dark);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+    .nav a.primary {
+      background: var(--purple);
+      color: #FFFFFF;
+      border-color: var(--purple);
+    }
+    .hero {
+      margin: 20px 0 18px;
+      background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 24px 22px;
+    }
+    .hero h1 {
+      font-family: 'Onest', sans-serif;
+      font-size: clamp(22px, 3.8vw, 34px);
+      margin: 0 0 8px;
+      line-height: 1.18;
+    }
+    .hero p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      color: #EFE8FF;
+      max-width: 780px;
+    }
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .filters {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .f-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .f-lbl { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+    .f-btn {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .f-btn.active {
+      background: var(--purple);
+      color: #FFFFFF;
+      border-color: var(--purple);
+    }
+    .search {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card.fav { border: 2px solid var(--orange); background: #FFFBF7; }
+    .card.red { opacity: 0.78; background: #FCFAFA; }
+    .c-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .c-word { font-family: 'Onest', sans-serif; font-size: 21px; font-weight: 800; color: var(--purple-dark); line-height: 1.1; }
+    .c-lat { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+    .badge { font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .b-green { background: var(--green-bg); color: var(--green-ink); }
+    .b-yellow { background: var(--amber-bg); color: var(--amber-ink); }
+    .b-red { background: var(--red-bg); color: var(--red-ink); }
+    .c-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .c-tag { font-size: 11px; font-weight: 600; background: var(--soft); color: var(--muted); padding: 3px 8px; border-radius: 7px; }
+    .c-desc { margin: 0; font-size: 13.5px; }
+    .c-slogan { font-size: 12.5px; font-weight: 700; color: var(--purple-dark); background: var(--soft); padding: 6px 10px; border-radius: 9px; }
+    .c-check { font-size: 12px; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 8px; }
+    .fav-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: 'Onest', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+    .fav-btn.on { background: var(--orange); border-color: var(--orange); color: #FFFFFF; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .panel h2 {
+      font-family: 'Onest', sans-serif;
+      font-size: 19px;
+      margin: 0 0 8px;
+      color: var(--purple-dark);
+    }
+    .reserve-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .r-item {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 11px;
+      padding: 9px 11px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .r-item.on { border-color: var(--orange); background: #FFF5ED; }
+    .r-item strong { display: block; font-size: 14px; color: var(--purple-dark); }
+    .r-item span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .vote-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: #221436;
+      color: #FFFFFF;
+      border-top: 3px solid var(--orange);
+      padding: 12px 16px;
+    }
+    .vote-in {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .vote-txt { font-size: 13px; color: #E8DFFA; }
+    .vote-txt strong { color: #FDE047; }
+    .vote-btn {
+      background: var(--orange);
+      color: #FFFFFF;
+      border: none;
+      font-family: 'Onest', sans-serif;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="logo" href="#top">🏷️ 143 варианта названия · Проверка занятости</a>
+      <nav class="nav">
+        <a class="primary" href="../">← Интерактивный MVP</a>
+        <a href="https://levital122.github.io/yardam-mvp/brand/">Бренд-борды</a>
+        <a href="https://levital122.github.io/yardam-mvp/concepts/">6 концепций UI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <h1>143 коротких названия для сети магазинов и приложения</h1>
+      <p>Собрано тремя моделями (Astra, DeepSeek, Opus 5.5) по брифу «1 короткое продающее слово уровня Яндекс / Ozon / Tooba — и с восточной историей, и полностью светское». Первично проверено по Роспатенту, App Store / Google Play / RuStore и DNS доменов .ru/.рф/.app.</p>
+      <div class="stats">
+        <div class="stat">🟢 15 чистых лидеров (до ФИПС)</div>
+        <div class="stat">🟡 14 сильных (проверить ФИПС)</div>
+        <div class="stat">🔴 12 отсеяно (уже занято!)</div>
+        <div class="stat">💡 +102 идеи в творческом резерве ниже</div>
+      </div>
+    </section>
+
+    <section class="filters">
+      <div class="f-row">
+        <span class="f-lbl">Статус:</span>
+        <button class="f-btn active" data-st="all">Все проверенные (41)</button>
+        <button class="f-btn" data-st="green">🟢 Чисто (15)</button>
+        <button class="f-btn" data-st="yellow">🟡 Проверить ФИПС (14)</button>
+        <button class="f-btn" data-st="red">🔴 Занято / отсеяно (12)</button>
+      </div>
+      <div class="f-row">
+        <span class="f-lbl">Направление:</span>
+        <button class="f-btn active" data-cat="all">Все ветки</button>
+        <button class="f-btn" data-cat="east">Восточный код (как Tooba)</button>
+        <button class="f-btn" data-cat="turk">Тюркский / Казань</button>
+        <button class="f-btn" data-cat="neo">Неологизмы (уровень Ozon)</button>
+        <button class="f-btn" data-cat="food">Продукты и комьюнити</button>
+        <button class="f-btn" data-cat="short">Ультра-короткие (3–5 букв)</button>
+      </div>
+      <input class="search" id="searchInput" type="search" placeholder="Поиск по слову, смыслу или проверке (например: Делим, Алмаяр, восточный)..." />
+    </section>
+
+    <section class="grid" id="namesGrid"></section>
+
+    <section class="panel">
+      <h2>Полный творческий резерв (ещё 102 сгенерированных варианта)</h2>
+      <p style="margin:0; font-size:13.5px; color:var(--muted);">Нажмите на любое слово, чтобы добавить его в избранное и отправить в Telegram (эти варианты требуют отдельной проверки в ФИПС перед запуском):</p>
+      <div class="reserve-grid" id="reserveGrid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Совет по бренд-архитектуре (Opus 5.5)</h2>
+      <p style="margin:0; font-size:14px; color:var(--muted);">На вывеске магазина, иконке приложения и пластиковой карте — строго <strong>одно короткое слово</strong>. Связь с ОБФ «Ярдам-Помощь» (ИНН 1658087725 · 0% комиссии) указывается аккуратным вторым слоем: на экране оплаты, в разделе «О нас» и на табличке у входа. Перед рекламой подаём выбранные 1–3 названия патентному поверенному по классам МКТУ <strong>35, 36, 09, 42, 43</strong>.</p>
+    </section>
+  </main>
+
+  <div class="vote-bar">
+    <div class="vote-in">
+      <div class="vote-txt" id="voteTxt">Выбрано названий (0): <strong>отметьте понравившиеся выше</strong></div>
+      <button class="vote-btn" id="copyBtn">📋 Скопировать выбранные для Telegram</button>
+    </div>
+  </div>
+
+  <script>
+    const CHECKED = [
+      { word:'АЛМАЯР', latin:'ALMAYAR', st:'green', cat:'turk', by:'Astra', desc:'Тат. алма (яблоко) + яр (берег): яблоня у воды — казанская ДНК, звучит федерально.', slogan:'Из одного яблока вырастает сад', check:'Роспатент 0/0 · Сторы РФ чисто · almayar.ru/.рф/.app свободны (NXDOMAIN).' },
+      { word:'КАРДЕШ', latin:'KARDESH', st:'green', cat:'turk', by:'DeepSeek', desc:'Тюрк. kardeş / тат. кардәш — брат, родня, свой человек по-соседски.', slogan:'Рядом, как родной', check:'Брендов и приложений в РФ не найдено · kardesh.ru свободен.' },
+      { word:'СОСЕДАР', latin:'SOSEDAR', st:'green', cat:'food', by:'Astra', desc:'Сосед + дар: тёплый магазин у дома, где соседи поддерживают друг друга.', slogan:'У соседей общий стол', check:'Роспатент 0/0 · Сторы чисто · sosedar.ru/.рф/.app свободны.' },
+      { word:'ЗЕРНИВО', latin:'ZERNIVO', st:'green', cat:'neo', by:'Astra', desc:'Неологизм «зерно + нива» (ритм «огниво»): сразу про еду, 100% уникально.', slogan:'Каждое зерно на счету', check:'Роспатент 0/0 · Сторы чисто · zernivo.ru/.рф свободны.' },
+      { word:'ТУЕС', latin:'TUES', st:'green', cat:'short', by:'DeepSeek', desc:'4 буквы: берестяной сосуд для ягод и круп + лат. tu es («ты есть, ты важен»).', slogan:'Собрано с заботой', check:'Брендов и приложений нет · tues.ru свободен.' },
+      { word:'ЯРБИ', latin:'YARBI', st:'green', cat:'short', by:'Astra', desc:'4 буквы: «яркий» + звонкий ритм. Самая компактная вывеска для всей экосистемы.', slogan:'Больше радости по соседству', check:'Роспатент 0/0 · Сторы РФ чисто · yarbi.ru/.рф/.app свободны.' },
+      { word:'МИРОМ', latin:'MIROM', st:'green', cat:'food', by:'DeepSeek', desc:'«Всем миром» — помощь всей общиной. Понятно с первой секунды без «Добра».', slogan:'Помогать — всем миром', check:'Одноимённых брендов нет · mirom.ru свободен. Регистрировать со знаком.' },
+      { word:'ИГЕНЛЕ', latin:'IGENLE', st:'green', cat:'turk', by:'Astra', desc:'Тат. «хлебородный»: родное слово о хлебе в Казани, стильное имя по РФ.', slogan:'Хлеб на каждом столе', check:'Роспатент 0/0 · Сторы чисто · igenle.ru/.рф/.app свободны.' },
+      { word:'ЛАДАРИ', latin:'LADARI', st:'green', cat:'neo', by:'Astra', desc:'Лад + дари: мягкое, светлое звучание для магазина, кафе и карты.', slogan:'Всё для общего стола', check:'Роспатент 0/0 · Сторы чисто · ладари.рф/.app свободны.' },
+      { word:'ГОСТИН', latin:'GOSTIN', st:'green', cat:'neo', by:'DeepSeek', desc:'Неологизм от «гостинец» — щедрый подарок гостю к столу.', slogan:'Гостинец для каждого', check:'Брендов не найдено · gostin.ru свободен.' },
+      { word:'ПРИПАС', latin:'PRIPAS', st:'green', cat:'food', by:'DeepSeek', desc:'Домашний припас, полный дом, честное продуктовое слово.', slogan:'В доме всегда припас', check:'pripas.ru свободен · сверить «Царь Припас» в 29–30/35 кл.' },
+      { word:'ЯГОДОМ', latin:'YAGODOM', st:'green', cat:'food', by:'Astra', desc:'Ягода + дом: сочный семейный образ для яркой вывески и упаковки.', slogan:'Вкус дома рядом', check:'Роспатент 0/0 · Сторы чисто · домены .ru/.рф на заглушках.' },
+      { word:'ЛЮДАРИ', latin:'LYUDARI', st:'green', cat:'neo', by:'Astra', desc:'Люди + дари: акцент на городском сообществе.', slogan:'Вместе накроем на всех', check:'Роспатент 0/0 · Сторы чисто · lyudari.ru/.рф/.app свободны.' },
+      { word:'ЗЕРНОЛАД', latin:'ZERNOLAD', st:'green', cat:'food', by:'Astra', desc:'Зерно + лад: уверенно для пекарни и старшего поколения.', slogan:'Где хлеб, там и лад', check:'Роспатент 0/0 · zernolad.ru/.рф/.app свободны.' },
+      { word:'ЛАВИМ', latin:'LAVIM', st:'green', cat:'short', by:'Astra', desc:'5 букв: лавка + любим.', slogan:'За свежим по пути', check:'Роспатент 0/0 · lavim.ru/.рф/.app свободны. Сверить с Lovim.' },
+      { word:'ДЕЛИМ', latin:'DELIM', st:'yellow', cat:'neo', by:'Opus 5.5', desc:'Топ-1 Opus: по-русски «делимся», в латинице Deli (вкусная лавка)!', slogan:'Делим корзину на всех', check:'делим.рф свободен (delim.ru парковка); проверить соседство с «Подели» и временным app Альфы.' },
+      { word:'КОРЗО', latin:'KORZO', st:'yellow', cat:'neo', by:'Opus 5.5', desc:'Топ-2 Opus: ритм Ozon + «корзина» + главная прогулочная улица города (corso).', slogan:'Главная улица твоих продуктов', check:'Крупных сетей в РФ нет, корзо.рф свободен; проверить посуду Korzo home (21 кл.).' },
+      { word:'КУПО', latin:'KUPO', st:'yellow', cat:'short', by:'Opus 5.5', desc:'4 буквы: купить + co-op + купон. Звонко для иконки и карты.', slogan:'Соберём вместе', check:'купо.рф свободен; оценить близость к Сбер-доставке «Купер».' },
+      { word:'КИТАФ', latin:'KITAF', st:'yellow', cat:'east', by:'Astra', desc:'Араб. сбор плодов/урожая — эффект Tooba без слова «помощь».', slogan:'Плоды общего дела', check:'В РФ Роспатент 0/0 и kitaf.ru/.рф/.app свободны! За рубежом — саудовская программа Qitaf (stc).' },
+      { word:'МАИДА', latin:'MAIDA', st:'yellow', cat:'east', by:'DeepSeek', desc:'Араб. накрытый стол, трапеза — тёплый восточный образ гостеприимства.', slogan:'Стол, за которым хватит всем', check:'Есть локальные цеха/кафе в РФ и занятый maida.ru; проверить 35/43 кл.' },
+      { word:'НИМА', latin:'NIMA', st:'yellow', cat:'east', by:'DeepSeek', desc:'Араб. благо, дар (4 буквы, мягкий ритм Tooba).', slogan:'Дар, которым делятся', check:'nima.ru занят; близость к доставке еды «Нияма».' },
+      { word:'САФИ', latin:'SAFI', st:'yellow', cat:'east', by:'DeepSeek', desc:'Араб. чистый, искренний (4 буквы).', slogan:'Чисто. Честно. Свои', check:'safi.ru свободен, но много ООО «Сафи» в общепите РФ — проверять ФИПС.' },
+      { word:'ЗИЯ', latin:'ZIYA', st:'yellow', cat:'east', by:'DeepSeek', desc:'Араб. свет, сияние (всего 3 буквы — сверхкомпактно!).', slogan:'Свет, который рядом', check:'ООО «ЗИЯ» (СПб), ziya.ru парковка; проверить ФИПС.' },
+      { word:'ТАМГА', latin:'TAMGA', st:'yellow', cat:'turk', by:'DeepSeek', desc:'Тюрк. родовой знак, печать качества и своего круга.', slogan:'Знак, которому доверяют', check:'Есть АНО «Тамга», лавка, словесная игра и занятый .ru.' },
+      { word:'ОЧАК', latin:'OCHAK', st:'yellow', cat:'turk', by:'DeepSeek', desc:'Тюрк. очаг, тепло дома и еды (4 буквы).', slogan:'Тепло, где все свои', check:'Прямых сетей нет, ochak.ru парковка; проверить созвучие с «Очаково».' },
+      { word:'САНДЫК', latin:'SANDYK', st:'yellow', cat:'turk', by:'DeepSeek', desc:'Тат. полный сундук достатка — сильная метафора накопительной карты.', slogan:'Полный сандык на каждый день', check:'KZ-приложения Sandyq и занятый sandyk.ru.' },
+      { word:'РАВАБИ', latin:'RAWABI', st:'yellow', cat:'east', by:'Astra', desc:'Араб. холмы (мягкий ритм из 3 слогов).', slogan:'Свежесть со всех холмов', check:'В РФ 0/0 и .ru свободен; зарубежные Rawabi Shopping / Foundation.' },
+      { word:'ДОЛЯ', latin:'DOLYA', st:'yellow', cat:'food', by:'Opus 5.5', desc:'Своя доля в общей корзине.', slogan:'Твоя доля в общем деле', check:'Конфликт в 36 кл. с сервисом рассрочки «Долями» Т-Банка.' },
+      { word:'САДАРИ', latin:'SADARI', st:'yellow', cat:'food', by:'Astra', desc:'Сад + дари.', slogan:'Дары сада каждый день', check:'ТЗ №975063 и линейка лимонадов sadari.ru.' },
+      { word:'МИЗАН', latin:'MIZAN', st:'red', cat:'east', by:'Opus / Astra', desc:'Араб. весы, справедливость.', slogan:'—', check:'🔴 Уже действует БФ «Равновесие (Мизан)» (fondmizan.ru) + ТЗ №1274222 (09 кл.)!' },
+      { word:'САБАН', latin:'SABAN', st:'red', cat:'turk', by:'Opus 5.5', desc:'Тат. плуг, корень Сабантуя.', slogan:'—', check:'🔴 ТЗ занят в 30 кл. + ООО «Сабан» (опт продуктов прямо в Казани).' },
+      { word:'СПОЛНА', latin:'SPOLNA', st:'red', cat:'food', by:'Opus 5.5', desc:'В полной мере.', slogan:'—', check:'🔴 Собственная торговая марка сети «Лента».' },
+      { word:'ВПРОК', latin:'VPROK', st:'red', cat:'food', by:'DeepSeek', desc:'С запасом.', slogan:'—', check:'🔴 Vprok.ru (X5 / Перекрёсток) + 8 ТЗ ТД «Впрок».' },
+      { word:'КУПЕР', latin:'KUPER', st:'red', cat:'turk', by:'Astra', desc:'Тат. мост.', slogan:'—', check:'🔴 Доставка продуктов Сбера «Купер» (kuper.ru).' },
+      { word:'ЯМЛЕ', latin:'YAMLE', st:'red', cat:'turk', by:'Astra', desc:'Тат. приятный, вкусный.', slogan:'—', check:'🔴 ТЗ в 35 кл. (программы лояльности!), 42 и 43 кл.' },
+      { word:'РЯДОМ', latin:'RYADOM', st:'red', cat:'food', by:'DeepSeek', desc:'Рядом с домом.', slogan:'—', check:'🔴 Действующие приложения доставки еды «Рядом!».' },
+      { word:'ЛУМИ', latin:'LUMI', st:'red', cat:'short', by:'Astra', desc:'Светлое 4-буквенное.', slogan:'—', check:'🔴 40 записей в Роспатенте (36/43 кл.), Яндекс Практикум Луми.' },
+      { word:'ЛОМТИК', latin:'LOMTIK', st:'red', cat:'food', by:'Astra', desc:'Доля целого.', slogan:'—', check:'🔴 35 записей в Роспатенте + продуктовый магазин «Ломтик».' },
+      { word:'ЛАДОМИ', latin:'LADOMI', st:'red', cat:'neo', by:'Astra', desc:'Лад и дом.', slogan:'—', check:'🔴 Действующее финприложение «Ладоми» в RuStore.' },
+      { word:'КОЯШ', latin:'KOYASH', st:'red', cat:'turk', by:'DeepSeek', desc:'Тат. солнце.', slogan:'—', check:'🔴 Магазины в Казани, бренд на Ozon, салат в Магните.' },
+      { word:'БАРАКА', latin:'BARAKA', st:'red', cat:'east', by:'Opus 5.5', desc:'Араб. благодать.', slogan:'—', check:'🔴 Сильно занято в общепите и рознице.' }
+    ];
+
+    const RESERVE = [
+      ['Сунбула','араб. колос'],['Нава','араб. семя'],['Равза','араб. сад'],['Джана','араб. плоды'],['Симар','араб. плоды (🔴 ТЗ)'],['Зейтуна','араб. олива (🟡)'],
+      ['Файз','араб. изобилие'],['Шамс','араб. солнце'],['Сафа','араб. чистота (🔴 ТЗ)'],['Барка','араб. благодать'],['Сана','араб. сияние'],['Карам','араб. щедрость (🔴)'],
+      ['Рахма','араб. милость'],['Нама','араб. рост'],['Амаль','араб. надежда'],['Тамчы','тат. капля'],['Табын','тат. стол'],['Учак','тат. очаг'],
+      ['Алмалы','тат. яблоневый'],['Сыйла','тат. угощать (🟡)'],['Казна','сокровищница (🔴 ТЗ)'],['Амбар','зернохранилище (🔴)'],['Чишма','тат. родник'],['Балкыш','тат. сияние'],
+      ['Туган','тат. родной (🔴)'],['Кунак','тат. гость (🔴 ТЗ)'],['Урман','тат. лес'],['Хазина','тат. сокровище (🔴)'],['Бахет','тат. счастье'],['Ширин','перс. сладкая'],
+      ['Бахча','сад, урожай'],['Родли','родные (🟡 app)'],['Ладиво','лад + диво'],['Рядели','рядом + делись'],['Тумело','неологизм'],['Велюми','неологизм'],
+      ['Ойко','греч. общий дом'],['Плюмо','слива + плюс'],['Ярдо','от Ярдам (🟡 YADRO)'],['Стопро','100%'],['Няма','от «ням» (🟡)'],['Нями','от «ням» (🟡 ТЗ)'],
+      ['Ярма','от ярмарки'],['Ярда','от Ярдам'],['Нубо','неологизм'],['Люма','лат. свет'],['Номи','лат. имя'],['Уми','3 буквы'],
+      ['Фуди','food + и'],['Фудо','food + о'],['Ладо','от лад'],['Лукошко','корзина'],['Долька','доля фрукта'],['Припёк','выпечка'],
+      ['Грушево','сад'],['Вдоволь','с запасом'],['Изюм','изюминка'],['Сотка','от 100 ₽'],['Хлебосол','гостеприимство'],['Сыто','достаток'],
+      ['Изобиль','изобилие (🔴 ТЗ)'],['Сусек','ларь (🟡 ТЗ)'],['Горсть','вклад'],['Короб','упаковка'],['Ларец','сундук'],['Сноп','урожай'],
+      ['Зерно','основа (🔴)'],['Колос','урожай'],['Чаша','полная чаша'],['Мята','свежесть (🟡)'],['Толк','польза (🔴 Яндекс)'],['Ярум','4 буквы (🔴 app)'],
+      ['Юмко','вкусно (🟡 app)'],['Ярми','яркий + мы'],['Ямби','ритм'],['Ладви','лад + движение'],['Умли','2 слога'],['Ближе','рядом'],
+      ['Свои','свой круг'],['Наше','общее'],['Вместе','комьюнити'],['Круг','круг заботы'],['Нить','связь'],['Приток','приток сил'],
+      ['Порыв','импульс'],['Ладом','в согласии'],['Сообща','вместе'],['Тропа','путь (🔴 ТЗ)'],['Нара','гранат'],['Анар','гранат (🔴)'],
+      ['Алма','яблоко (🟡)'],['Манна','дар'],['Дели','дели + deli (🔴)'],['Бери','выбирай (🔴)'],['Дари','делись'],['Тава','блюдо'],
+      ['Лови','момент'],['Това','благо'],['Фая','тёплый неологизм'],['Айва','фрукт (🔴)'],['Светло','тепло'],['Достаток','полный стол']
+    ];
+
+    const st = { status: 'all', cat: 'all', q: '', favs: new Set() };
+    const CATS = { east:'Восточный код', turk:'Тюркский / Казань', neo:'Неологизм', food:'Продукты / комьюнити', short:'3–5 букв' };
+    const STS = { green:['b-green','🟢 Чисто (до ФИПС)'], yellow:['b-yellow','🟡 Проверить ФИПС'], red:['b-red','🔴 Занято'] };
+
+    function render() {
+      const q = st.q.trim().toLowerCase();
+      const rows = CHECKED.filter(x => {
+        if (st.status !== 'all' && x.st !== st.status) return false;
+        if (st.cat !== 'all' && x.cat !== st.cat) return false;
+        if (q && !`${x.word} ${x.latin} ${x.desc} ${x.slogan} ${x.check} ${x.by}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      const g = document.getElementById('namesGrid');
+      g.innerHTML = rows.map(x => {
+        const [cls, lbl] = STS[x.st];
+        const on = st.favs.has(x.word);
+        return `
+          <article class="card ${on ? 'fav' : ''} ${x.st === 'red' ? 'red' : ''}">
+            <div>
+              <div class="c-top">
+                <div>
+                  <div class="c-word">${x.word}</div>
+                  <div class="c-lat">${x.latin}</div>
+                </div>
+                <span class="badge ${cls}">${lbl}</span>
+              </div>
+              <div class="c-tags" style="margin:8px 0;">
+                <span class="c-tag">${CATS[x.cat]}</span>
+                <span class="c-tag">${x.by}</span>
+                <span class="c-tag">${x.word.length} букв</span>
+              </div>
+              <p class="c-desc">${x.desc}</p>
+              ${x.slogan !== '—' ? `<div class="c-slogan" style="margin-top:8px;">«${x.slogan}»</div>` : ''}
+              <div class="c-check" style="margin-top:8px;">${x.check}</div>
+            </div>
+            ${x.st !== 'red' ? `<button class="fav-btn ${on ? 'on' : ''}" data-fav="${x.word}">${on ? '★ Выбрано фаворитом' : '☆ Отметить название'}</button>` : ''}
+          </article>
+        `;
+      }).join('') || '<div class="panel" style="grid-column:1/-1;text-align:center;">По вашему фильтру ничего не найдено.</div>';
+
+      g.querySelectorAll('[data-fav]').forEach(b => b.addEventListener('click', () => toggleFav(b.dataset.fav)));
+    }
+
+    function renderReserve() {
+      const rg = document.getElementById('reserveGrid');
+      rg.innerHTML = RESERVE.map(([w, note]) => {
+        const up = w.toUpperCase();
+        const on = st.favs.has(up);
+        return `<button class="r-item ${on ? 'on' : ''}" data-rfav="${up}"><strong>${w}</strong><span>${note}</span></button>`;
+      }).join('');
+      rg.querySelectorAll('[data-rfav]').forEach(b => b.addEventListener('click', () => toggleFav(b.dataset.rfav)));
+    }
+
+    function toggleFav(word) {
+      if (st.favs.has(word)) st.favs.delete(word);
+      else st.favs.add(word);
+      render();
+      renderReserve();
+      const arr = Array.from(st.favs);
+      document.getElementById('voteTxt').innerHTML = `Выбрано названий (${arr.length}): <strong>${arr.length ? arr.join(', ') : 'отметьте понравившиеся выше'}</strong>`;
+    }
+
+    document.querySelectorAll('[data-st]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-st]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      st.status = b.dataset.st;
+      render();
+    }));
+    document.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-cat]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      st.cat = b.dataset.cat;
+      render();
+    }));
+    document.getElementById('searchInput').addEventListener('input', e => { st.q = e.target.value; render(); });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const arr = Array.from(st.favs);
+      const txt = `Фавориты по названию:\n• ${arr.length ? arr.join('\n• ') : 'пока выбираю'}\n\nБаза 143 названий: https://levital122.github.io/yardam-mvp/naming/`;
+      try {
+        await navigator.clipboard.writeText(txt);
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = '✓ Скопировано! Вставь в Telegram';
+        setTimeout(() => btn.textContent = '📋 Скопировать выбранные для Telegram', 2400);
+      } catch { prompt('Скопируйте:', txt); }
+    });
+
+    render();
+    renderReserve();
+  </script>
+</body>
+</html>
