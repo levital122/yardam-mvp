@@ -1,0 +1,1 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[177],{929:(e,s,l)=>{Promise.resolve().then(l.t.bind(l,1386,23)),Promise.resolve().then(l.t.bind(l,6872,23))},1386:e=>{e.exports={style:{fontFamily:"'Golos Text', 'Golos Text Fallback'",fontStyle:"normal"},className:"__className_1e3251"}},6872:()=>{}},e=>{e.O(0,[509,441,794,358],()=>e(e.s=929)),_N_E=e.O()}]);
