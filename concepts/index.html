@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ДОБРОМАРКЕТ · 6 дизайн-концепций (Ярдэм)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --card: #ffffff;
+      --ink: #16181d;
+      --muted: #5a606c;
+      --border: #e6e3dc;
+      --accent: #5b2e91;
+      --accent-soft: #f2ecfb;
+      --green: #087443;
+      --green-soft: #e6f6ee;
+      --amber: #f07f22;
+      --radius: 22px;
+      --shadow: 0 12px 32px rgba(22, 24, 29, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 96px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .pill-accent { background: var(--accent-soft); color: var(--accent); }
+    .pill-btn {
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .pill-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f0ff 60%, #fff4e8 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      margin: 12px 0 10px;
+      font-size: clamp(26px, 4.4vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      max-width: 820px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .core-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .core-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .core-box strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .core-box span { font-size: 13.5px; color: var(--muted); display: block; }
+
+    .section-title {
+      font-size: clamp(22px, 3vw, 28px);
+      margin: 36px 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      margin: -6px 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .ladder {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .tier {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .tier-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .tier h3 { margin: 0 0 4px; font-size: 15px; }
+    .tier .num { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .tier p { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+    .concepts {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .concept {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .concept.selected {
+      border-color: var(--accent);
+      box-shadow: 0 16px 40px rgba(91, 46, 145, 0.14);
+    }
+    .concept-head {
+      padding: 22px 24px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .concept-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f0ec;
+      color: #3a3f4a;
+    }
+    .tag-astra { background: #e8f1ff; color: #1d4ed8; }
+    .tag-ds { background: #eefbf3; color: #047857; }
+    .concept-head h2 {
+      margin: 0;
+      font-size: clamp(20px, 2.8vw, 26px);
+      letter-spacing: -0.02em;
+    }
+    .concept-head .tagline {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 680px;
+    }
+    .fav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .fav-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .concept.selected .fav-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .render-box {
+      position: relative;
+      background: #efede8;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .render-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .render-box:hover img { transform: scale(1.01); }
+    .zoom-hint {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(22, 24, 29, 0.78);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .concept-body {
+      padding: 22px 24px 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .detail-block h4 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .detail-block p, .detail-block li {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #262a33;
+    }
+    .detail-block ul { margin: 0; padding-left: 18px; }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px 4px 5px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #fafafa;
+    }
+    .swatch i {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      display: inline-block;
+    }
+
+    .pros-cons {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .pc-card {
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+    }
+    .pc-pro { background: #eefaf3; color: #124d31; }
+    .pc-con { background: #fff4ec; color: #7c3810; }
+    .pc-card strong { display: block; margin-bottom: 4px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #faf9f6;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    .rec-box {
+      background: #171923;
+      color: #f7f7f9;
+      border-radius: 24px;
+      padding: 26px 26px;
+      margin-top: 28px;
+    }
+    .rec-box h3 { margin: 0 0 10px; font-size: 20px; }
+    .rec-box p { margin: 0 0 10px; color: #d1d5df; font-size: 15px; }
+    .rec-box p:last-child { margin-bottom: 0; }
+
+    .vote-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      background: rgba(22, 24, 29, 0.94);
+      color: #fff;
+      padding: 10px 14px 10px 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+      z-index: 40;
+      max-width: calc(100vw - 24px);
+    }
+    .vote-bar span { font-size: 13.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vote-bar button {
+      background: #c8ff3d;
+      color: #111;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 16, 21, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 22px 18px; }
+      .concept-head, .concept-body { padding: 16px; }
+      .topbar { padding: 10px 12px; }
+      .vote-bar { width: calc(100vw - 24px); justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <div class="brand">
+        <span>🛒 ДОБРОМАРКЕТ · Ярдэм</span>
+        <span class="pill pill-green">0% комиссии · Совкомбанк</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="pill pill-accent" href="../">← Кликабельный MVP-сайт</a>
+        <a class="pill pill-btn" href="#compare">Сравнение 6 концепций</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <span class="pill pill-accent">6 визуальных направлений · Codex GPT-6.3-Astra + DeepSeek V4.1 Flash</span>
+      <h1>Не просто сбор денег, а видимый результат и гордость за каждую накормленную семью</h1>
+      <p>
+        Шесть принципиально разных визуальных концепций для приложения продуктовой помощи фонда «Ярдэм»
+        (рабочее название <strong>«ДОБРОМАРКЕТ — больше, чем магазин»</strong>). На каждом рендере показаны
+        три ключевых экрана: <strong>Главная со сборной корзиной</strong>, <strong>Кабинет с накопительной картой добра</strong>
+        и <strong>Наградная плашка в стиле кнопок YouTube</strong>. Нажмите на любой рендер, чтобы рассмотреть детали на весь экран.
+      </p>
+      <div class="core-grid">
+        <div class="core-box">
+          <strong>1. Сборная корзина (10 000 ₽)</strong>
+          <span>Любой может внести 100–300 ₽ в общий сертификат для многодетной семьи — без высокого порога входа.</span>
+        </div>
+        <div class="core-box">
+          <strong>2. Личная накопительная карта</strong>
+          <span>Даже 150 ₽ заполняют вашу личную карту на 10%. «Осталось 700 ₽ до целой карты!» → 100% → «3,5 карты · 3 семьи накормлены!».</span>
+        </div>
+        <div class="core-box">
+          <strong>3. Плашки уровней как YouTube</strong>
+          <span>Бронза, Серебро, Золото, Платина, Алмаз за число закрытых карт (и реальные физические плашки для меценатов с 25+ семьями).</span>
+        </div>
+        <div class="core-box">
+          <strong>4. 0% комиссии и честный учёт</strong>
+          <span>Деньги сразу идут на карты через БФ «Ярдам-Помощь» (Совкомбанк 0%), шкала честно считает личный эквивалент в картах + отчёт СБИС.</span>
+        </div>
+      </div>
+    </header>
+
+    <h2 class="section-title">Градация наградных плашек (как кнопки YouTube)</h2>
+    <p class="section-sub">Осязаемый путь без токсичного соревнования кошельков — при публикации имя и суммы скрыты по умолчанию.</p>
+    <div class="ladder">
+      <div class="tier">
+        <div class="tier-badge" style="background:#b46e42;">1</div>
+        <h3>Бронза</h3>
+        <div class="num">1 полная карта</div>
+        <p>Первая закрытая карта на «Полке добра» с датой и открыткой «Первая семья».</p>
+      </div>
+      <div class="tier">
+        <div class="tier-badge" style="background:#8f9aa8;">5</div>
+        <h3>Серебро</h3>
+        <div class="num">3–5 полных карт</div>
+        <p>Сатинированная металлическая плашка и открытка-благодарность для друзей.</p>
+      </div>
+      <div class="tier">
+        <div class="tier-badge" style="background:#c59b38;">15</div>
+        <h3>Золото</h3>
+        <div class="num">10–15 полных карт</div>
+        <p>Скульптурная золотая/латунная плашка и именная цифровая благодарность фонда.</p>
+      </div>
+      <div class="tier">
+        <div class="tier-badge" style="background:#566270;">25</div>
+        <h3>Платина</h3>
+        <div class="num">25–50 полных карт</div>
+        <p>По желанию — <strong>реальная физическая настольная плашка</strong> от фонда (за счёт партнёра).</p>
+      </div>
+      <div class="tier">
+        <div class="tier-badge" style="background:linear-gradient(135deg,#1d4ed8,#06b6d4);">100</div>
+        <h3>Алмаз / Попечитель</h3>
+        <div class="num">50–100 полных карт</div>
+        <p>Номерная физическая плашка с гравировкой имени и личное письмо фонда.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Шесть визуальных концепций</h2>
+    <p class="section-sub">Отметьте 1–2 фаворита кнопкой «Выбрать фаворитом» — внизу появится готовое сообщение для пересылки в чат команды.</p>
+
+    <section class="concepts" id="conceptsList">
+
+      <!-- CONCEPT 1 -->
+      <article class="concept" data-id="1" data-name="№ 1 «Свежий Добромаркет» (Эко-ритейл)">
+        <div class="concept-head">
+          <div>
+            <div class="concept-meta">
+              <span class="tag tag-astra">Codex GPT-6.3-Astra</span>
+              <span class="tag">Эко-фреш ритейл · ВкусВилл / Самокат</span>
+              <span class="tag">Массовый поток · QR · Семьи</span>
+            </div>
+            <h2>№ 1. «Свежий Добромаркет»</h2>
+            <p class="tagline">Карта в кабинете буквально «проступает цветом» настоящих свежих продуктов от 0% до 100% — каждый взнос в 150 ₽ оживляет новый участок натюрморта.</p>
+          </div>
+          <button class="fav-btn" type="button" onclick="toggleFav(this)">☆ Выбрать фаворитом</button>
+        </div>
+        <div class="render-box" onclick="openZoom(this)">
+          <img src="./render_01_fresh_dobromarket.jpg" alt="Концепция 1 — Свежий Добромаркет" loading="eager" />
+          <span class="zoom-hint">Нажмите для увеличения</span>
+        </div>
+        <div class="concept-body">
+          <div class="detail-block">
+            <h4>Главная и кнопки</h4>
+            <p>Редакционное фото открытого ящика со свежими продуктами, сборная корзина <strong>9 300 из 10 000 ₽</strong>, бейдж «0% комиссии», быстрые чипсы <strong>100 / 200 / 300 ₽</strong> с лаймовым выделением и пунктирным предпросмотром прироста шкалы.</p>
+            <div class="swatches">
+              <span class="swatch"><i style="background:#F6FAF3"></i>#F6FAF3</span>
+              <span class="swatch"><i style="background:#087443"></i>#087443</span>
+              <span class="swatch"><i style="background:#D9F580"></i>#D9F580</span>
+              <span class="swatch"><i style="background:#16372A"></i>#16372A</span>
+            </div>
+          </div>
+          <div class="detail-block">
+            <h4>Кабинет и накопительная карта</h4>
+            <p>Белая рельефная карта: на 10% проступает томат, на <strong>72%</strong> цветными стали хлеб, зелень и яблоки, а правые 28% (груши) ещё ждут в белом контуре — <em>«Осталось 420 ₽ до целой карты»</em>. Ниже честный итог: <strong>«За декабрь · 3,5 карты · 3 семьи»</strong>.</p>
+          </div>
+          <div class="detail-block">
+            <h4>Плашки YouTube</h4>
+            <p>Плотная металлическая карточка с цветной эмалевой вставкой (бронза — яблоко, серебро — изумрудная груша, золото — колос, алмаз — весь натюрморт). Кристально чисто и «вкусно» выглядит на любом экране.</p>
+          </div>
+          <div class="pros-cons">
+            <div class="pc-card pc-pro"><strong>Сильная сторона:</strong> Идеально попадает в название «Добромаркет» и мгновенно показывает ценность даже 100–200 ₽ без лишних объяснений.</div>
+            <div class="pc-card pc-con"><strong>На что обратить внимание:</strong> Нужна ясная подпись «Продукты для примера — семья выбирает сама», чтобы не спутать с доставкой конкретного набора.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CONCEPT 2 -->
+      <article class="concept" data-id="2" data-name="№ 2 «Премиальный финтех добра» (Apple Card / Т-Банк)">
+        <div class="concept-head">
+          <div>
+            <div class="concept-meta">
+              <span class="tag tag-astra">Codex GPT-6.3-Astra</span>
+              <span class="tag">Финтех-минимализм · Apple Card / Т-Банк</span>
+              <span class="tag">Постоянные доноры · Предприниматели</span>
+            </div>
+            <h2>№ 2. «Премиальный финтех добра»</h2>
+            <p class="tagline">Безупречная точность цифр, сатинированная титановая карта с кобальтовым кольцом 72% и скульптурные металлические плашки уровня наград YouTube.</p>
+          </div>
+          <button class="fav-btn" type="button" onclick="toggleFav(this)">☆ Выбрать фаворитом</button>
+        </div>
+        <div class="render-box" onclick="openZoom(this)">
+          <img src="./render_02_fintech_dobra.jpg" alt="Концепция 2 — Премиальный финтех добра" loading="lazy" />
+          <span class="zoom-hint">Нажмите для увеличения</span>
+        </div>
+        <div class="concept-body">
+          <div class="detail-block">
+            <h4>Главная и кнопки</h4>
+            <p>Много воздуха, аккуратное фото хлеба в центре, крупная сумма <strong>9 300 ₽ из 10 000 ₽</strong>, тонкая кобальтовая шкала, сегментированный выбор <strong>100 | 200 | 300 ₽</strong> и кнопка «Пожертвовать 200 ₽» с мгновенным расчётом 0% комиссии.</p>
+            <div class="swatches">
+              <span class="swatch"><i style="background:#F6F7FA"></i>#F6F7FA</span>
+              <span class="swatch"><i style="background:#131923"></i>#131923</span>
+              <span class="swatch"><i style="background:#214DE2"></i>#214DE2</span>
+              <span class="swatch"><i style="background:#D6B367"></i>#D6B367</span>
+            </div>
+          </div>
+          <div class="detail-block">
+            <h4>Кабинет и накопительная карта</h4>
+            <p>Матовая титановая карта с точным кобальтовым кольцом <strong>72%</strong> и остатком <strong>420 ₽</strong>. Под ней — стопка уже закрытых металлических карт (как в Apple Wallet!) и отчёт «За декабрь: 3,5 карты · 3 семьи получили помощь».</p>
+          </div>
+          <div class="detail-block">
+            <h4>Плашки YouTube</h4>
+            <p>Самое точное попадание в ощущение «Кнопки YouTube»: вертикальная пластина из шлифованного шампань-золота с зеркальным значком корзины-сердца на графитовом экране. Можно покрутить пальцем и сохранить именную благодарность.</p>
+          </div>
+          <div class="pros-cons">
+            <div class="pc-card pc-pro"><strong>Сильная сторона:</strong> Вызывает максимальное доверие и ощущение современного банковского продукта; плашки выглядят как настоящие статусные награды.</div>
+            <div class="pc-card pc-con"><strong>На что обратить внимание:</strong> Более сдержанный эмоционально — для молодёжи и импульсных репостов может требоваться чуть больше тепла.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CONCEPT 3 -->
+      <article class="concept" data-id="3" data-name="№ 3 «Тёплый дом и забота» (Сливовый / Янтарь — эволюция Андрея)">
+        <div class="concept-head">
+          <div>
+            <div class="concept-meta">
+              <span class="tag tag-astra">Codex GPT-6.3-Astra</span>
+              <span class="tag">Эволюция тёплого стиля Андрея</span>
+              <span class="tag">Семьи · Чаты · Общества инвалидов</span>
+            </div>
+            <h2>№ 3. «Тёплый дом и забота»</h2>
+            <p class="tagline">Душевная гуашевая эстетика «за общим столом», плетёная корзина с вышитой шкалой 72% и уютная дубовая «Полка добра» с наградами в рамках.</p>
+          </div>
+          <button class="fav-btn" type="button" onclick="toggleFav(this)">☆ Выбрать фаворитом</button>
+        </div>
+        <div class="render-box" onclick="openZoom(this)">
+          <img src="./render_03_warm_home.jpg" alt="Концепция 3 — Тёплый дом и забота" loading="lazy" />
+          <span class="zoom-hint">Нажмите для увеличения</span>
+        </div>
+        <div class="concept-body">
+          <div class="detail-block">
+            <h4>Главная и кнопки</h4>
+            <p>Сливово-кремовая палитра, тёплая иллюстрация накрытого стола, «Сборная корзина · 9 300 из 10 000 ₽», округлые мягкие кнопки сумм и медово-янтарная кнопка «Помочь на 200 ₽». Идеально для общих сборов друзей и соседей.</p>
+            <div class="swatches">
+              <span class="swatch"><i style="background:#FFF8EB"></i>#FFF8EB</span>
+              <span class="swatch"><i style="background:#492442"></i>#492442</span>
+              <span class="swatch"><i style="background:#FFBA52"></i>#FFBA52</span>
+              <span class="swatch"><i style="background:#A56A45"></i>#A56A45</span>
+            </div>
+          </div>
+          <div class="detail-block">
+            <h4>Кабинет и накопительная карта</h4>
+            <p>Открытка с наполняющейся плетёной корзиной и вертикальной тёплой шкалой <strong>72%</strong> («Осталось 420 ₽ до целой карты»), ниже разворот «Мой декабрь: 3,5 карты · 3 семьи» и кнопка приглашения близких.</p>
+          </div>
+          <div class="detail-block">
+            <h4>Плашки YouTube («Полка добра»)</h4>
+            <p>Настоящая деревянная полка в кабинете, на которую встают металлические серебряные и золотые плашки в дубовых рамках + готовая открытка для отправки в тот же чат, откуда человек пришёл.</p>
+          </div>
+          <div class="pros-cons">
+            <div class="pc-card pc-pro"><strong>Сильная сторона:</strong> Самая человечная и тёплая атмосфера — отлично работает для репостов в родительских чатах и обществах инвалидов.</div>
+            <div class="pc-card pc-con"><strong>На что обратить внимание:</strong> Менее «рыночно-современный» образ для слова «Добромаркет» — лучше сочетается с мягким семейным позиционированием.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CONCEPT 4 -->
+      <article class="concept" data-id="4" data-name="№ 4 «Игровой дофамин / Duolingo Добра»">
+        <div class="concept-head">
+          <div>
+            <div class="concept-meta">
+              <span class="tag tag-ds">DeepSeek V4.1 Flash</span>
+              <span class="tag">Геймификация · Duolingo Добра</span>
+              <span class="tag">18–35 лет · Массовый вирусный рост</span>
+            </div>
+            <h2>№ 4. «Игровой дофамин / Duolingo Добра»</h2>
+            <p class="tagline">Максимум визуального удовольствия и «дофаминовой отдачи»: 3D-кнопки, дружелюбные маскоты, полка закрытых мини-карт с галочками и сияющий 3D-щит с конфетти.</p>
+          </div>
+          <button class="fav-btn" type="button" onclick="toggleFav(this)">☆ Выбрать фаворитом</button>
+        </div>
+        <div class="render-box" onclick="openZoom(this)">
+          <img src="./render_04_duolingo_dobra.jpg" alt="Концепция 4 — Игровой дофамин" loading="lazy" />
+          <span class="zoom-hint">Нажмите для увеличения</span>
+        </div>
+        <div class="concept-body">
+          <div class="detail-block">
+            <h4>Главная и кнопки</h4>
+            <p>Тёплый крем, сочный апельсин и зелень; дружелюбные маскоты в сборной корзине <strong>10 000 ₽ (64%)</strong> с аватарами 142+ участников, тактильные 3D-кнопки <strong>100 / 300 / 500 ₽</strong>, которые приятно «нажимаются».</p>
+            <div class="swatches">
+              <span class="swatch"><i style="background:#FFF7E6"></i>#FFF7E6</span>
+              <span class="swatch"><i style="background:#FF6B2C"></i>#FF6B2C</span>
+              <span class="swatch"><i style="background:#FFC53D"></i>#FFC53D</span>
+              <span class="swatch"><i style="background:#2BB673"></i>#2BB673</span>
+            </div>
+          </div>
+          <div class="detail-block">
+            <h4>Кабинет и накопительная карта</h4>
+            <p>Большая золотистая «Моя карта добра» с наливающейся шкалой <strong>72%</strong>, крупный мотиватор <strong>«Осталось 700 ₽ до целой карты!»</strong>, счётчик «3,5 карты · 3 семьи накормлены» и наглядная полка из 3 уже закрытых мини-карт с зелёными галочками.</p>
+          </div>
+          <div class="detail-block">
+            <h4>Плашки YouTube</h4>
+            <p>Яркий 3D-медальон-щит <strong>«Золотая плашка · 10 семей»</strong> с лёгким конфетти и мгновенной кнопкой «Поделиться» (анимации и звук отключаются для тех, кто любит тишину).</p>
+          </div>
+          <div class="pros-cons">
+            <div class="pc-card pc-pro"><strong>Сильная сторона:</strong> Сильнейший психологический эффект «добить до 100%» и высокая конверсия молодёжи, студентов и семей с детьми.</div>
+            <div class="pc-card pc-con"><strong>На что обратить внимание:</strong> Может казаться чересчур «игрушечным» для консервативной взрослой аудитории 45+ и корпоративных меценатов.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CONCEPT 5 -->
+      <article class="concept" data-id="5" data-name="№ 5 «Городской лайфстайл / Смелый Добромаркет»">
+        <div class="concept-head">
+          <div>
+            <div class="concept-meta">
+              <span class="tag tag-ds">DeepSeek V4.1 Flash</span>
+              <span class="tag">Яндекс Лавка / Золотое Яблоко</span>
+              <span class="tag">22–40 лет · Блогеры · Сторис</span>
+            </div>
+            <h2>№ 5. «Городской лайфстайл / Смелый Добромаркет»</h2>
+            <p class="tagline">Дерзкий модный городской бренд — контрастный графит, электрический лайм, плакатный слоган «ДОБРОМАРКЕТ — больше, чем магазин» и глянцевые акриловые плашки для сторис.</p>
+          </div>
+          <button class="fav-btn" type="button" onclick="toggleFav(this)">☆ Выбрать фаворитом</button>
+        </div>
+        <div class="render-box" onclick="openZoom(this)">
+          <img src="./render_05_urban_lifestyle.jpg" alt="Концепция 5 — Городской лайфстайл" loading="lazy" />
+          <span class="zoom-hint">Нажмите для увеличения</span>
+        </div>
+        <div class="concept-body">
+          <div class="detail-block">
+            <h4>Главная и кнопки</h4>
+            <p>Штамп <strong>«0% КОМИССИИ»</strong>, гигантский заголовок <strong>«ДОБРОМАРКЕТ — больше, чем магазин»</strong>, графитовая карточка сборной корзины 10 000 ₽ с лаймовым прогрессом 64%, стикеры 100 / 300 / 500 ₽ и яркая лаймовая кнопка «Помочь →».</p>
+            <div class="swatches">
+              <span class="swatch"><i style="background:#F4F1EA"></i>#F4F1EA</span>
+              <span class="swatch"><i style="background:#1B1B1B"></i>#1B1B1B</span>
+              <span class="swatch"><i style="background:#C8FF3D"></i>#C8FF3D</span>
+              <span class="swatch"><i style="background:#FF7A1A"></i>#FF7A1A</span>
+            </div>
+          </div>
+          <div class="detail-block">
+            <h4>Кабинет и накопительная карта</h4>
+            <p>Эффектный тёмный экран-плакат: лаймовая шкала <strong>72%</strong>, гигантское <strong>«Осталось 700 ₽»</strong>, чёткий блок «3,5 карты · 3 семьи», мандариновая кнопка «Закрыть карту» и ряд стильных коллекционных плиток внизу.</p>
+          </div>
+          <div class="detail-block">
+            <h4>Плашки YouTube</h4>
+            <p>Глянцевая полупрозрачная акрилово-хромовая табличка <strong>«10 КАРТ · ДОБРОМАРКЕТ»</strong> — выглядит как лимитированный дизайнерский арт-объект, которым молодёжи и амбассадорам реально круто делиться «В сторис».</p>
+          </div>
+          <div class="pros-cons">
+            <div class="pc-card pc-pro"><strong>Сильная сторона:</strong> 100% отстройка от всех классических фондов в РФ; мечта для амбассадоров, блогеров и вирусного шаринга.</div>
+            <div class="pc-card pc-con"><strong>На что обратить внимание:</strong> Смелый тёмный брутализм может отпугнуть более взрослую и традиционную аудиторию.</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CONCEPT 6 -->
+      <article class="concept" data-id="6" data-name="№ 6 «Спокойный скандинавский премиум / Клуб созидателей»">
+        <div class="concept-head">
+          <div>
+            <div class="concept-meta">
+              <span class="tag tag-ds">DeepSeek V4.1 Flash</span>
+              <span class="tag">Тихая роскошь · Клуб меценатов</span>
+              <span class="tag">35–60 лет · Бизнес · КСО</span>
+            </div>
+            <h2>№ 6. «Спокойный скандинавский премиум / Клуб созидателей»</h2>
+            <p class="tagline">Максимум достоинства, воздуха и статуса: тёплый песок, глубокая хвоя, матовая латунь, «Паспорт созидателя» и музейные латунные плашки.</p>
+          </div>
+          <button class="fav-btn" type="button" onclick="toggleFav(this)">☆ Выбрать фаворитом</button>
+        </div>
+        <div class="render-box" onclick="openZoom(this)">
+          <img src="./render_06_scandi_premium.jpg" alt="Концепция 6 — Спокойный скандинавский премиум" loading="lazy" />
+          <span class="zoom-hint">Нажмите для увеличения</span>
+        </div>
+        <div class="concept-body">
+          <div class="detail-block">
+            <h4>Главная и кнопки</h4>
+            <p>Благородная антиква, заголовок «Добромаркет · Ярдэм», деликатная плашка «0% комиссии · 100% на помощь», отчётная карточка сборной корзины 10 000 ₽, строгие кнопки 300 / 500 / 1 500 / 2 500 ₽ и хвойная кнопка «Наполнить карту».</p>
+            <div class="swatches">
+              <span class="swatch"><i style="background:#F3EEE4"></i>#F3EEE4</span>
+              <span class="swatch"><i style="background:#1E3A32"></i>#1E3A32</span>
+              <span class="swatch"><i style="background:#B08A45"></i>#B08A45</span>
+              <span class="swatch"><i style="background:#FBF8F1"></i>#FBF8F1</span>
+            </div>
+          </div>
+          <div class="detail-block">
+            <h4>Кабинет («Паспорт созидателя»)</h4>
+            <p>Карта цвета слоновой кости с хвойным и латунным акцентом на <strong>72%</strong>, спокойная подпись «Осталось 700 ₽ до целой карты», кристальная строка <strong>«3,5 карты · 3 семьи обеспечены»</strong> и аккуратная полка из 3 латунных мини-табличек.</p>
+          </div>
+          <div class="detail-block">
+            <h4>Плашки YouTube</h4>
+            <p>Именная наградная табличка из шлифованной латуни в хвойной эмалевой рамке <strong>«ЗОЛОТО · 10 СЕМЕЙ»</strong>. Спокойная фраза «Карта закрыта. Спасибо.» — идеальный формат, чтобы вручать и физическую доску бизнес-партнёрам.</p>
+          </div>
+          <div class="pros-cons">
+            <div class="pc-card pc-pro"><strong>Сильная сторона:</strong> Абсолютное доверие у состоятельных меценатов, руководителей и корпоративных партнёров; не утомляет при регулярной помощи.</div>
+            <div class="pc-card pc-con"><strong>На что обратить внимание:</strong> Меньше эмоционального импульса и «вирусного огня» для массовой аудитории до 30 лет.</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <h2 class="section-title" id="compare">Сводное сравнение 6 концепций</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Концепция</th>
+            <th>Автор</th>
+            <th>Аудитория</th>
+            <th>Главная фишка кабинета и плашек</th>
+            <th>Главный риск</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td><strong>Свежий Добромаркет</strong></td>
+            <td>Astra</td>
+            <td>Массовый поток, QR, семьи</td>
+            <td>Карта проступает цветом свежих продуктов (0→100%) + серебряная плашка с эмалевой грушей</td>
+            <td>Могут принять за заказ набора себе</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><strong>Премиальный финтех добра</strong></td>
+            <td>Astra</td>
+            <td>Постоянные доноры, бизнес</td>
+            <td>Титановая карта с кольцом 72% + скульптурные металлические плашки уровня YouTube</td>
+            <td>Чуть строже для импульсных донатов</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><strong>Тёплый дом и забота</strong></td>
+            <td>Astra</td>
+            <td>Семьи, чаты, общества инвалидов</td>
+            <td>Гуашевая корзина + дубовая «Полка добра» и совместные открытки сообществ</td>
+            <td>Менее «розничный» образ для «Добромаркета»</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><strong>Игровой дофамин</strong></td>
+            <td>DeepSeek</td>
+            <td>Молодёжь 18–35, вирусные сборы</td>
+            <td>3D-кнопки, полка закрытых мини-карт с галочками, 3D-щит «Золотая плашка» с конфетти</td>
+            <td>Может показаться «детским» для 45+</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td><strong>Городской лайфстайл</strong></td>
+            <td>DeepSeek</td>
+            <td>Горожане 22–40, блогеры, сторис</td>
+            <td>Графит + лайм, плакатный слоган и глянцевые акриловые плашки для сторис</td>
+            <td>Дерзкий стиль непривычен старшему поколению</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td><strong>Скандинавский премиум</strong></td>
+            <td>DeepSeek</td>
+            <td>Меценаты 35–60, корпораты</td>
+            <td>«Паспорт созидателя» и музейные именные латунные таблички</td>
+            <td>Меньше вирусного задора для 100–200 ₽</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rec-box">
+      <h3>💡 Рекомендация координатора (как скомбинировать лучшее)</h3>
+      <p>
+        Не обязательно ограничиваться ровно одной картинкой — сильнейший продукт для <strong>«Добромаркета»</strong> получается на стыке:
+        взять <strong>базу № 1 («Свежий Добромаркет» — проступающие цветом продукты на карте и аппетитная ясность)</strong> или
+        <strong>№ 3 («Тёплый дом» — душевность Андрея)</strong>, забрать <strong>дофаминовую «Полку закрытых мини-карт» из № 4</strong>
+        (чтобы сразу видеть «3,5 карты · 3 семьи») и <strong>скульптурные металлические/акриловые плашки YouTube из № 2 / № 5 / № 6</strong>!
+      </p>
+      <p style="font-size:13.5px; color:#9aa3b5;">
+        На заметку по неймингу: «Добромаркет» заметно безопаснее «Корзинки добра» (нет конфликта с X5 Group «Корзина доброты»),
+        но в регионах РФ есть благотворительные магазины одежды с этим названием — лучше сразу закреплять уникальным логотипом и связкой «Добромаркет · Ярдэм».
+      </p>
+    </div>
+  </div>
+
+  <div class="vote-bar" id="voteBar" style="display:none;">
+    <span id="voteText">Выбрано: 0</span>
+    <button type="button" onclick="copyVote()">Скопировать выбор для чата</button>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeZoom()">
+    <button class="lightbox-close" type="button" aria-label="Закрыть">×</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script>
+    const STORAGE_KEY = "dobromarket_concept_favs_v1";
+    let favs = [];
+    try { favs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch {}
+
+    function renderFavs() {
+      document.querySelectorAll(".concept").forEach(el => {
+        const id = el.dataset.id;
+        const on = favs.includes(id);
+        el.classList.toggle("selected", on);
+        const btn = el.querySelector(".fav-btn");
+        btn.textContent = on ? "★ В фаворитах" : "☆ Выбрать фаворитом";
+      });
+      const bar = document.getElementById("voteBar");
+      const text = document.getElementById("voteText");
+      if (favs.length > 0) {
+        bar.style.display = "flex";
+        const names = favs.map(id => {
+          const el = document.querySelector(`.concept[data-id="${id}"]`);
+          return el ? "№ " + id : "";
+        }).filter(Boolean).join(", ");
+        text.textContent = "Фавориты: " + names;
+      } else {
+        bar.style.display = "none";
+      }
+    }
+
+    function toggleFav(btn) {
+      const card = btn.closest(".concept");
+      const id = card.dataset.id;
+      if (favs.includes(id)) favs = favs.filter(x => x !== id);
+      else favs.push(id);
+      favs.sort();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(favs)); } catch {}
+      renderFavs();
+    }
+
+    async function copyVote() {
+      const lines = favs.map(id => {
+        const el = document.querySelector(`.concept[data-id="${id}"]`);
+        return el ? "• " + el.dataset.name : "";
+      }).filter(Boolean);
+      const msg = "Посмотрел 6 концепций Добромаркета! Мои фавориты:\n" + lines.join("\n") + "\nhttps://levital122.github.io/yardam-mvp/concepts/";
+      try {
+        await navigator.clipboard.writeText(msg);
+        const btn = document.querySelector("#voteBar button");
+        const orig = btn.textContent;
+        btn.textContent = "✓ Скопировано!";
+        setTimeout(() => btn.textContent = orig, 1800);
+      } catch {
+        prompt("Скопируйте выбор:", msg);
+      }
+    }
+
+    function openZoom(box) {
+      const img = box.querySelector("img");
+      document.getElementById("lightboxImg").src = img.src;
+      document.getElementById("lightboxImg").alt = img.alt;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeZoom() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeZoom(); });
+    renderFavs();
+  </script>
+</body>
+</html>
